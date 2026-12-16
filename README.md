@@ -2,7 +2,7 @@
 
 Linux 6.12 board-support port for **TaishanPi 4M / TSPI-4M (RK3588)**, based on the **ATK DLRK3572 Linux 6.12 SDK**.
 
-> **English summary:** Board-support port for TaishanPi 4M (RK3588) on the ATK DLRK3572 Linux 6.12 SDK. Kernel 6.12.81, Buildroot 2026.02.3 and Ubuntu 24.04 server images have been built; the Ubuntu image has been flashed and booted on the board. RTL8852CE WiFi connectivity/Internet access and a 1 TB NTFS NVMe drive (read/write after clearing the dirty flag with `ntfsfix`) have been validated. This repository now contains the board-level configuration and port extras; LCKFB scripts and the Buildroot rootfs overlay are intentionally not redistributed. Remaining peripheral bring-up is still in progress.
+> **English summary:** Board-support port for TaishanPi 4M (RK3588) on the ATK DLRK3572 Linux 6.12 SDK. Kernel 6.12.81, Buildroot 2026.02.3 and Ubuntu 24.04 server images have been built; the Ubuntu image has been flashed and booted on the board. RTL8852CE WiFi connectivity/Internet access, a 1 TB NTFS NVMe drive (read/write after clearing the dirty flag with `ntfsfix`) and dual-GbE port-to-port loopback throughput (about 941 Mbit/s in each direction) have been validated. This repository now contains the board-level configuration and port extras; LCKFB scripts and the Buildroot rootfs overlay are intentionally not redistributed. Remaining peripheral bring-up is still in progress.
 
 > **当前仓库状态：** 本仓库包含 TSPI-4M 的板级配置、移植补丁和 RTL8852CE 相关 extras。根据 LCKFB 的许可范围，**LCKFB 的 Ubuntu/构建脚本、SDK 工具、Buildroot rootfs overlay 等非板级脚本文件不包含在本仓库中**，需从 LCKFB 泰山派 6.1 SDK 获取。ATK/Rockchip 的完整 SDK 也不包含在仓库中。
 
@@ -116,6 +116,10 @@ LICENSE, NOTICE, LICENSES/, .gitattributes, .gitignore
   - 主接口固定为 `wlan0`，重启后自动连接验证通过
   - P2P 接口 `p2p0` 设为 unmanaged 且保持 down，不再抢占主接口
   - 当前热点链路为 2.4GHz / 20MHz / HE 2x2，PHY 速率约 RX 258 Mbit/s、TX 219 Mbit/s；本地 iperf3（PC 侧 WSL 客户端，板子作服务端）实测单流 PC→板约 66.5 Mbit/s、板→PC 约 80.8 Mbit/s，4 流聚合约 71.6 / 84.9 Mbit/s。当前限速主要在 2.4GHz 热点侧，PC 热点支持 5GHz 时可改 5GHz 复测
+- **双千兆以太网**：
+  - `end0`、`end1` 分别使用 RK3588 GMAC + RTL8211F PHY，当前协商为 1Gbps/Full；一根网线直连两口时两个口同时 link up
+  - 测速时临时把两口分别放入两个 network namespace，避免同主机上的两个 IP 走本机 local 路由，使流量真正经过网线；iperf3 两个方向均约 941 Mbit/s（sender 942 Mbit/s），0 重传，接口错误/丢包计数器为 0
+  - 测速后已恢复 NetworkManager 管理；当前两口仍是直连回环、没有 DHCP 服务器，所以显示 connecting (getting IP configuration) 属正常
 - **NVMe**：
   - 1 TB Micron NVMe（`MTFDHBM1T0TDP`）已识别，PCIe 3.0 x4
   - 分区：16M Microsoft reserved + 约 954G NTFS（卷标“新加卷”）
@@ -124,13 +128,13 @@ LICENSE, NOTICE, LICENSES/, .gitattributes, .gitignore
 - **串口**：当前未接 USB-TTL，因此没有抓到 U-Boot/内核早期串口日志
 - **原有 Android**：上板前板子运行 Android 14 userdebug；在烧录 Linux 前已在开发机备份 GPT、`boot`、`recovery`、`super`、`dtbo`、`vbmeta`、`uboot`、`trust`、`security`、`metadata` 等分区（`userdata` 未做完整 raw 备份）。备份不在本仓库中
 
-尚未完整验证的外设：HDMI/DP/MIPI 显示、触摸、音频、MIPI 摄像头、以太网、CAN、风扇、NPU/GPU/VPU 的功能性测试。摄像头相关的 `rkcif` 日志中有 sensor 未连接的告警（当前未接摄像头）。
+尚未完整验证的外设：HDMI/DP/MIPI 显示、触摸、音频、MIPI 摄像头、CAN、风扇、NPU/GPU/VPU 的功能性测试；双网口外接交换机/路由器的 DHCP 和网络连通性也待验证。摄像头相关的 `rkcif` 日志中有 sensor 未连接的告警（当前未接摄像头）。
 
 ### 4.3 尚未完成
 
 | 项目 | 状态 |
 |---|---|
-| 硬件上板验证 | ⏳ 已开始：Ubuntu 启动、ADB、WiFi 实际上网、NVMe 读写已通过；显示/触摸/摄像头/以太网/CAN/风扇/音频仍待验证 |
+| 硬件上板验证 | ⏳ 已开始：Ubuntu 启动、ADB、WiFi 实际上网、NVMe 读写、双网口回环已通过；显示/触摸/摄像头/CAN/风扇/音频、双网口外接交换机/路由器仍待验证 |
 | U-Boot 泰山派专属配置 | ⚠️ 未移植；通用配置已能启动 Ubuntu；串口日志未抓取 |
 | LCKFB 脚本 / Buildroot overlay | ⛔ 按 LCKFB 许可边界不随本仓库发布；需从 LCKFB 6.1 SDK 获取 |
 | Ubuntu 桌面（gnome） | ⏳ 构建脚本/defconfig 已准备，尚未整编 |
@@ -157,6 +161,8 @@ LICENSE, NOTICE, LICENSES/, .gitattributes, .gitignore
   - 系统会同时出现物理接口和 P2P 接口（`p2p0`），二者在 udev 可预测命名下可能竞争 `wlP2p33s0`（`wl` + PCI domain 2 + bus 33 + slot 0）名称，导致 NetworkManager 误用 P2P 接口。`extras/network/` 中的 `.link` 文件固定物理接口为 `wlan0`、P2P 接口为 `p2p0`。
   - NetworkManager 1.46 不支持 `wifi.p2p-disabled` 配置项；`extras/network/99-disable-wifi-p2p.conf` 使用 `[keyfile] unmanaged-devices=interface-name:p2p0`，让主接口 `wlan0` 正常连接。
   - 该方案在重启后验证通过：`wlan0` 自动连接，`p2p0` 为 unmanaged/down，Internet 访问正常。
+- **双千兆以太网**：
+  - `end0`/`end1` 都是 RTL8211F PHY + RK3588 GMAC，1Gbps Full。两口用网线直连时，如果只在同一 network namespace 里给两口配 IP，目的地址是本机地址，流量会走 local 路由；要真正测网线，需要把两口放进两个 network namespace（本次临时配置 10.10.10.1/24 和 10.10.10.2/24），测完再移回并恢复 NetworkManager。
 - **NVMe**：
   - 最初读写挂载被 ntfs3 拒绝，提示 `volume is dirty and "force" flag is not set`；只读挂载正常。
   - 没有 `hiberfil.sys`，存在约 45G 的 `pagefile.sys`。
@@ -243,7 +249,7 @@ nmcli device wifi list
 
 ## 7. Roadmap
 
-1. 完成硬件 bring-up：显示/触摸/摄像头/音频/以太网/CAN/风扇，以及带串口的 U-Boot/内核日志；NVMe 读写已完成。
+1. 完成硬件 bring-up：显示/触摸/摄像头/音频/CAN/风扇、双网口外接交换机/路由器，以及带串口的 U-Boot/内核日志；NVMe 读写和双网口回环已完成。
 2. 评估是否移植泰山派专属 U-Boot 配置。
 3. 用最新的 RTL8852CE 支持、固件、NetworkManager 配置和 `bcmdhd` 清理重新构建 Ubuntu/Buildroot 镜像，并重新烧录验证。
 4. 补充 Ubuntu gnome 与 Debian 构建验证。
