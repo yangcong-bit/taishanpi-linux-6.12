@@ -2,7 +2,7 @@
 
 Linux 6.12 board-support port for **TaishanPi 4M / TSPI-4M (RK3588)**, based on the **ATK DLRK3572 Linux 6.12 SDK**.
 
-> **English summary:** Board-support port for TaishanPi 4M (RK3588) on the ATK DLRK3572 Linux 6.12 SDK. Kernel 6.12.81, Buildroot 2026.02.3 and Ubuntu 24.04 server images have been built; the Ubuntu image has been flashed and booted on the board. RTL8852CE WiFi connectivity/Internet access and a 1 TB NVMe drive have been validated. This repository now contains the board-level configuration and port extras; LCKFB scripts and the Buildroot rootfs overlay are intentionally not redistributed. Remaining peripheral bring-up is still in progress.
+> **English summary:** Board-support port for TaishanPi 4M (RK3588) on the ATK DLRK3572 Linux 6.12 SDK. Kernel 6.12.81, Buildroot 2026.02.3 and Ubuntu 24.04 server images have been built; the Ubuntu image has been flashed and booted on the board. RTL8852CE WiFi connectivity/Internet access and a 1 TB NTFS NVMe drive (read/write after clearing the dirty flag with `ntfsfix`) have been validated. This repository now contains the board-level configuration and port extras; LCKFB scripts and the Buildroot rootfs overlay are intentionally not redistributed. Remaining peripheral bring-up is still in progress.
 
 > **当前仓库状态：** 本仓库包含 TSPI-4M 的板级配置、移植补丁和 RTL8852CE 相关 extras。根据 LCKFB 的许可范围，**LCKFB 的 Ubuntu/构建脚本、SDK 工具、Buildroot rootfs overlay 等非板级脚本文件不包含在本仓库中**，需从 LCKFB 泰山派 6.1 SDK 获取。ATK/Rockchip 的完整 SDK 也不包含在仓库中。
 
@@ -118,7 +118,7 @@ LICENSE, NOTICE, LICENSES/, .gitattributes, .gitignore
 - **NVMe**：
   - 1 TB Micron NVMe（`MTFDHBM1T0TDP`）已识别，PCIe 3.0 x4
   - 分区：16M Microsoft reserved + 约 954G NTFS（卷标“新加卷”）
-  - **只读挂载并读取成功**；读写挂载被内核拒绝，原因见“已知技术要点”
+  - 已用 `ntfsfix -d /dev/nvme0n1p2` 清除 NTFS dirty 标志；`ntfs3` **读写挂载成功**，测试文件写入、读取、删除均正常
 - **串口**：当前未接 USB-TTL，因此没有抓到 U-Boot/内核早期串口日志
 - **原有 Android**：上板前板子运行 Android 14 userdebug；在烧录 Linux 前已在开发机备份 GPT、`boot`、`recovery`、`super`、`dtbo`、`vbmeta`、`uboot`、`trust`、`security`、`metadata` 等分区（`userdata` 未做完整 raw 备份）。备份不在本仓库中
 
@@ -128,7 +128,7 @@ LICENSE, NOTICE, LICENSES/, .gitattributes, .gitignore
 
 | 项目 | 状态 |
 |---|---|
-| 硬件上板验证 | ⏳ 已开始：Ubuntu 启动、ADB、WiFi 扫描与实际上网、NVMe 只读已通过；显示/触摸/摄像头/以太网/CAN/风扇/音频、NVMe 读写仍待验证 |
+| 硬件上板验证 | ⏳ 已开始：Ubuntu 启动、ADB、WiFi 实际上网、NVMe 读写已通过；显示/触摸/摄像头/以太网/CAN/风扇/音频仍待验证 |
 | U-Boot 泰山派专属配置 | ⚠️ 未移植；通用配置已能启动 Ubuntu；串口日志未抓取 |
 | LCKFB 脚本 / Buildroot overlay | ⛔ 按 LCKFB 许可边界不随本仓库发布；需从 LCKFB 6.1 SDK 获取 |
 | Ubuntu 桌面（gnome） | ⏳ 构建脚本/defconfig 已准备，尚未整编 |
@@ -156,9 +156,10 @@ LICENSE, NOTICE, LICENSES/, .gitattributes, .gitignore
   - NetworkManager 1.46 不支持 `wifi.p2p-disabled` 配置项；`extras/network/99-disable-wifi-p2p.conf` 使用 `[keyfile] unmanaged-devices=interface-name:p2p0`，让主接口 `wlan0` 正常连接。
   - 该方案在重启后验证通过：`wlan0` 自动连接，`p2p0` 为 unmanaged/down，Internet 访问正常。
 - **NVMe**：
-  - 盘上 NTFS 卷带有 dirty 标志，内核提示 `volume is dirty and "force" flag is not set`，拒绝读写挂载；只读挂载可正常读取。
+  - 最初读写挂载被 ntfs3 拒绝，提示 `volume is dirty and "force" flag is not set`；只读挂载正常。
   - 没有 `hiberfil.sys`，存在约 45G 的 `pagefile.sys`。
-  - 未强制挂载、未写入数据；需在 Windows 上跑 `chkdsk` 清脏标志后再做读写测试，或在确认数据风险后使用 `force`。
+  - 在板子上安装 `ntfs-3g` 后执行 `ntfsfix -d /dev/nvme0n1p2`，再用 `mount -t ntfs3 -o rw /dev/nvme0n1p2 /mnt/nvme` 挂载成功；写入、读取、删除测试文件均通过，全程未使用 `force`。
+  - `ntfsfix` 只清 dirty 标志，不等同于完整 `chkdsk`；如果 Windows 侧存在真实文件系统损坏，仍建议在 Windows 上检查。当前 `/mnt/nvme` 是手工挂载，重启后不会自动挂载。
 - 当前没有抓到 U-Boot/内核早期串口日志；若要做底层调试，需要接 USB-TTL 到 debug UART（1500000 8N1）。
 
 ## 6. 使用说明
@@ -240,7 +241,7 @@ nmcli device wifi list
 
 ## 7. Roadmap
 
-1. 完成硬件 bring-up：显示/触摸/摄像头/音频/以太网/CAN/风扇，NVMe 读写（先处理 NTFS dirty），以及带串口的 U-Boot/内核日志。
+1. 完成硬件 bring-up：显示/触摸/摄像头/音频/以太网/CAN/风扇，以及带串口的 U-Boot/内核日志；NVMe 读写已完成。
 2. 评估是否移植泰山派专属 U-Boot 配置。
 3. 用最新的 RTL8852CE 支持、固件、NetworkManager 配置和 `bcmdhd` 清理重新构建 Ubuntu/Buildroot 镜像，并重新烧录验证。
 4. 补充 Ubuntu gnome 与 Debian 构建验证。
