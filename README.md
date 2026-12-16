@@ -109,7 +109,7 @@ Linux 6.12 board-support port for **TaishanPi 4M / TSPI-4M (RK3588)**, based on 
   - 板级内核配置启用 `CONFIG_RTW89=m`、`CONFIG_RTW89_8852CE=m`；生成 `rtw89_core`、`rtw89_pci`、`rtw89_8852c`、`rtw89_8852ce` 模块。
   - 固件使用较新的上游 `rtw89/rtw8852c_fw-1.bin`、`rtw8852c_fw-2.bin`、`rtw8852c_fw.bin`；Ubuntu 自带的 2024 版固件会出现 `parse fw header fail`。
   - 主线的 `rtw89` 驱动在当前板子上读到 hardware RFKILL blocked；而板级 DTS 的 `wireless-wlan` 节点只有 `wifi_chip_type`，没有 WiFi 电源/复位/射频 GPIO。当前采用 **板级 workaround**：在 `rtw89_core` 增加 `ignore_hw_rfkill` 参数，并通过 `/etc/modprobe.d/rtw89.conf` 设置 `ignore_hw_rfkill=1`。这不是上游标准修复，后续应根据原理图确认 W_DISABLE/射频控制 GPIO，再改成正确的 DTS/GPIO 方案。
-  - 板级配置中已移除 `CONFIG_BCMDHD_PCIE=y` 并显式 `# CONFIG_BCMDHD is not set`，后续内核构建不再选择 Broadcom `bcmdhd`。当前板子上运行的内核镜像仍是此前构建的版本；重新构建并更新内核后该清理才会完全生效。
+  - 板级配置中已移除 `CONFIG_BCMDHD_PCIE=y` 并显式 `# CONFIG_BCMDHD is not set`，后续内核构建不再选择 Broadcom `bcmdhd`。当前板子上运行的内核镜像仍是此前构建的版本；重新构建并更新内核/镜像后该清理才会完全生效。
   - 蓝牙侧 `hci0` 已识别，但缺少 `rtl_bt/rtl8852cu_fw*.bin`，蓝牙尚未工作（本次只处理 WiFi）。
 - **NVMe**：
   - 盘上 NTFS 卷带有 dirty 标志，内核提示 `volume is dirty and "force" flag is not set`，拒绝读写挂载；只读挂载可正常读取
