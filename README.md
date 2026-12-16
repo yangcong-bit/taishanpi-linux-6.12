@@ -119,6 +119,7 @@ LICENSE, NOTICE, LICENSES/, .gitattributes, .gitignore
   - 1 TB Micron NVMe（`MTFDHBM1T0TDP`）已识别，PCIe 3.0 x4
   - 分区：16M Microsoft reserved + 约 954G NTFS（卷标“新加卷”）
   - 已用 `ntfsfix -d /dev/nvme0n1p2` 清除 NTFS dirty 标志；`ntfs3` **读写挂载成功**，测试文件写入、读取、删除均正常
+  - PCIe 链路为 Gen3 x4（8 GT/s x4）；fio 文件级测速（NTFS3，`direct=1`，QD32）：4G 顺序写约 1720 MiB/s、顺序读约 1903 MiB/s；4K 随机读约 186k IOPS / 728 MiB/s，4K 随机写约 158k IOPS / 617 MiB/s
 - **串口**：当前未接 USB-TTL，因此没有抓到 U-Boot/内核早期串口日志
 - **原有 Android**：上板前板子运行 Android 14 userdebug；在烧录 Linux 前已在开发机备份 GPT、`boot`、`recovery`、`super`、`dtbo`、`vbmeta`、`uboot`、`trust`、`security`、`metadata` 等分区（`userdata` 未做完整 raw 备份）。备份不在本仓库中
 
