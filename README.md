@@ -2,7 +2,7 @@
 
 Linux 6.12 board-support port for **TaishanPi 4M / TSPI-4M (RK3588)**, based on the **ATK DLRK3572 Linux 6.12 SDK**.
 
-> **English summary:** Board-support port for TaishanPi 4M (RK3588) on the ATK DLRK3572 Linux 6.12 SDK. Kernel 6.12.81, Buildroot 2026.02.3 and Ubuntu 24.04 server images have been built; the Ubuntu image has been flashed and booted on the board. RTL8852CE WiFi connectivity/Internet access, a 1 TB NTFS NVMe drive (read/write after clearing the dirty flag with `ntfsfix`) and dual-GbE port-to-port loopback throughput (about 941 Mbit/s in each direction) have been validated. This repository now contains the board-level configuration and port extras; LCKFB scripts and the Buildroot rootfs overlay are intentionally not redistributed. Remaining peripheral bring-up is still in progress.
+> **English summary:** Board-support port for TaishanPi 4M (RK3588) on the ATK DLRK3572 Linux 6.12 SDK. Kernel 6.12.81, Buildroot 2026.02.3 and Ubuntu 24.04 server images have been built; the Ubuntu image has been flashed and booted on the board. RTL8852CE WiFi connectivity/Internet access, a 1 TB NTFS NVMe drive (read/write after clearing the dirty flag with `ntfsfix`), dual-GbE port-to-port loopback throughput (about 941 Mbit/s in each direction) and a USB 3.0 SuperSpeed SSD (about 425 MB/s sequential read) have been validated. This repository now contains the board-level configuration and port extras; LCKFB scripts and the Buildroot rootfs overlay are intentionally not redistributed. Remaining peripheral bring-up is still in progress.
 
 > **当前仓库状态：** 本仓库包含 TSPI-4M 的板级配置、移植补丁和 RTL8852CE 相关 extras。根据 LCKFB 的许可范围，**LCKFB 的 Ubuntu/构建脚本、SDK 工具、Buildroot rootfs overlay 等非板级脚本文件不包含在本仓库中**，需从 LCKFB 泰山派 6.1 SDK 获取。ATK/Rockchip 的完整 SDK 也不包含在仓库中。
 
@@ -125,6 +125,11 @@ LICENSE, NOTICE, LICENSES/, .gitattributes, .gitignore
   - 分区：16M Microsoft reserved + 约 954G NTFS（卷标“新加卷”）
   - 已用 `ntfsfix -d /dev/nvme0n1p2` 清除 NTFS dirty 标志；`ntfs3` **读写挂载成功**，测试文件写入、读取、删除均正常
   - PCIe 链路为 Gen3 x4（8 GT/s x4）；fio 文件级测速（NTFS3，`direct=1`，QD32）：4G 顺序写约 1720 MiB/s、顺序读约 1903 MiB/s；4K 随机读约 186k IOPS / 728 MiB/s，4K 随机写约 158k IOPS / 617 MiB/s
+- **USB 3.0 / 固态 U 盘**：
+  - USB 3.0 接口识别到 SMI SM2320G 主控的 JHK TAS20-128GB，协商 SuperSpeed 5Gbps（5000M），使用 UAS 驱动
+  - fio 文件级测速（ext4，8G 文件，1M block，QD32，`direct=1`）：顺序读约 **406 MiB/s（425 MB/s）**；顺序写平均约 **232 MiB/s**，写入前段约 390 MiB/s，约 3.5–4G 后 SLC cache 用尽降到约 175–185 MiB/s
+  - 425 MB/s 的顺序读已接近 USB 3.0 5Gbps/UAS 的实际接口上限；持续写入速度受 U 盘自身 SLC cache/主控限制
+  - 测试文件已删除，U 盘已卸载，恢复为测试前状态
 - **串口**：当前未接 USB-TTL，因此没有抓到 U-Boot/内核早期串口日志
 - **原有 Android**：上板前板子运行 Android 14 userdebug；在烧录 Linux 前已在开发机备份 GPT、`boot`、`recovery`、`super`、`dtbo`、`vbmeta`、`uboot`、`trust`、`security`、`metadata` 等分区（`userdata` 未做完整 raw 备份）。备份不在本仓库中
 
