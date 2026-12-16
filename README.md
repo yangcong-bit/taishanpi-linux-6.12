@@ -115,6 +115,7 @@ LICENSE, NOTICE, LICENSES/, .gitattributes, .gitignore
   - `rfkill` 已无 hardware block；已成功关联 WPA2 热点，DHCP、DNS 和外网 HTTPS 访问正常
   - 主接口固定为 `wlan0`，重启后自动连接验证通过
   - P2P 接口 `p2p0` 设为 unmanaged 且保持 down，不再抢占主接口
+  - 当前热点链路为 2.4GHz / 20MHz / HE 2x2，PHY 速率约 RX 258 Mbit/s、TX 219 Mbit/s；本地 iperf3（PC 侧 WSL 客户端，板子作服务端）实测单流 PC→板约 66.5 Mbit/s、板→PC 约 80.8 Mbit/s，4 流聚合约 71.6 / 84.9 Mbit/s。当前限速主要在 2.4GHz 热点侧，PC 热点支持 5GHz 时可改 5GHz 复测
 - **NVMe**：
   - 1 TB Micron NVMe（`MTFDHBM1T0TDP`）已识别，PCIe 3.0 x4
   - 分区：16M Microsoft reserved + 约 954G NTFS（卷标“新加卷”）
