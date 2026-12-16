@@ -1,0 +1,23 @@
+--- a/drivers/net/wireless/realtek/rtw89/core.c
++++ b/drivers/net/wireless/realtek/rtw89/core.c
+@@ -24,6 +24,10 @@
+ module_param_named(disable_ps_mode, rtw89_disable_ps_mode, bool, 0644);
+ MODULE_PARM_DESC(disable_ps_mode, "Set Y to disable low power mode");
+ 
++static bool rtw89_ignore_hw_rfkill;
++module_param_named(ignore_hw_rfkill, rtw89_ignore_hw_rfkill, bool, 0644);
++MODULE_PARM_DESC(ignore_hw_rfkill, "Ignore hardware rfkill state (board workaround)");
++
+ #define RTW89_DEF_CHAN(_freq, _hw_val, _flags, _band)	\
+ 	{ .center_freq = _freq, .hw_value = _hw_val, .flags = _flags, .band = _band, }
+ #define RTW89_DEF_CHAN_2G(_freq, _hw_val)	\
+@@ -4963,6 +4967,9 @@
+ {
+ 	const struct rtw89_reg_def *reg = &rtwdev->chip->rfkill_get;
+ 
++	if (rtw89_ignore_hw_rfkill)
++		return false;
++
+ 	return !rtw89_read8_mask(rtwdev, reg->addr, reg->mask);
+ }
+ 

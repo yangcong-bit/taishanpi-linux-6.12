@@ -1,0 +1,38 @@
+/********************************************************************
+ * SPDX-License-Identifier: (GPL-2.0+ OR MIT)
+ * 
+ * Copyright (c) 2023 Rockchip Electronics Co., Ltd.
+ * Copyright (c) 2026 LCKFB <lckfb@sz-jlc.com>
+ *********************************************************************
+ * Wiki-(Chinese)：https://wiki.lckfb.com/
+ * Wiki-(English)：https://wiki.lckfb.com/en/
+ *********************************************************************/
+/dts-v1/;
+
+#include "tspi-4m-usr.dtsi"
+
+#include "tspi-4m-hdmi-tx0.dtsi"
+#include "tspi-4m-hdmi-tx1.dtsi"
+#include "tspi-4m-DP0.dtsi"
+// #include "tspi-4m-EDP1.dtsi"
+
+// #include "tspi-4m-mipi-dsi0.dtsi"
+// #include "tspi-4m-mipi-dsi1.dtsi"
+
+#include "tspi-4m-hdmi-rx.dtsi"
+
+#include "tspi-4m-gmac.dtsi"
+
+#include "tspi-4m-mipi-csi0.dtsi"
+#include "tspi-4m-mipi-csi1.dtsi"
+#include "tspi-4m-mipi-csi2.dtsi"
+#include "tspi-4m-mipi-csi3.dtsi"
+
+#include "rk3588-linux.dtsi"
+
+
+/ {
+	model = "TSPI-4M Board";
+	compatible = "rockchip,TSPI-4M rk3588", "rockchip,rk3588";
+};
+

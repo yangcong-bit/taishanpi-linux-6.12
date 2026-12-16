@@ -1,0 +1,63 @@
+# Third-Party Notices and Provenance
+
+This repository is a board-support overlay for the LCKFB TaishanPi 4M / TSPI-4M
+(RK3588), intended to be applied to the ATK DLRK3572 Linux 6.12 SDK. It is not
+an official LCKFB, ATK or Rockchip release.
+
+## Board files
+
+- The TSPI-4M device tree sources under
+  `kernel/arch/arm64/boot/dts/rockchip/` retain their original headers:
+  `SPDX-License-Identifier: (GPL-2.0+ OR MIT)` and copyright notices for
+  Rockchip Electronics Co., Ltd. and LCKFB.
+- The TSPI-4M board-level kernel defconfig, Buildroot configs and device
+  defconfigs are derived from the LCKFB TaishanPi-4M Linux 6.1 SDK and are
+  included with LCKFB's permission. Their original copyright notices are
+  preserved. LCKFB's build scripts and other non-board-configuration files are
+  not included; see "Excluded content" below.
+
+## Base SDK
+
+The base SDK, ATK DLRK3572 Linux 6.12 SDK (`atk_dlrk3572_linux6.12_sdk_release_v1.0.0.tar.gz`),
+is not included. It is based on Rockchip Linux 6.12 BSP components with mixed
+GPL and proprietary terms. Kernel, U-Boot and Buildroot components retain their
+respective licenses; the SDK's `docs/LICENSE` is a Rockchip copyright statement,
+not an open-source license.
+
+## Added work in this repository
+
+The files under `extras/` (RTL8852CE support, the `rtw89` hardware-rfkill
+workaround, udev/NetworkManager configuration, and integration patches) are
+original additions made for this port and are licensed under GPL-2.0-or-later,
+except:
+
+- `extras/kernel/rtw89-ignore-hw-rfkill.patch` modifies upstream rtw89 code
+  whose header is `GPL-2.0 OR BSD-3-Clause`; this patch is provided under the
+  same dual license.
+- `extras/firmware/rtw89/*.bin` are Realtek firmware files from the Linux
+  firmware project and are **not** covered by the repository's GPL license.
+  They are redistributed under the Realtek license in
+  `LICENSES/LICENCE.rtlwifi-firmware.txt`; see the README in that directory for
+  upstream paths and checksums.
+
+Documentation (README and markdown files) is licensed under CC-BY-4.0 unless
+otherwise noted.
+
+## Excluded content
+
+The following are intentionally not included in this repository:
+
+- LCKFB build scripts, including the `ubuntu/` scripts
+  (`chroot-script.sh`, `mk-rootfs.sh`, etc.), `build.sh`, device build scripts,
+  and the Buildroot rootfs overlay at
+  `buildroot/board/rockchip/rk3588/tspi-4m/` (camera preview, Weston and EC20
+  4G scripts/configuration). Obtain these from the LCKFB TaishanPi-4M Linux 6.1
+  SDK.
+- The ATK DLRK3572 Linux 6.12 SDK, Rockchip SDK files, vendor tools, binaries,
+  firmware not listed above, documentation, test keys and prebuilt images.
+- The vendor U-Boot configuration and any board-specific files not listed in
+  this repository.
+
+LCKFB was consulted and confirmed that publishing the board-level
+configuration files is acceptable, provided that other files such as scripts are
+not redistributed. This notice records that boundary.

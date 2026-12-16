@@ -1,0 +1,8 @@
+# SPDX-License-Identifier: GPL-2.0-or-later
+# Keep the virtual P2P interface named p2p0 so NetworkManager can consistently
+# mark it unmanaged instead of it claiming wlP2p33s0/wlan0.
+[Match]
+OriginalName=p2p0
+
+[Link]
+Name=p2p0

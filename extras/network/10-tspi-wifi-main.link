@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: GPL-2.0-or-later
+# Keep the physical station interface named wlan0.
+# The kernel/driver creates it as wlan0; without this, udev predictable naming
+# can give it wlP2p33s0 (PCI domain 2 / bus 33 / slot 0) and race with the P2P
+# interface for that name.
+[Match]
+OriginalName=wlan0
+
+[Link]
+Name=wlan0
