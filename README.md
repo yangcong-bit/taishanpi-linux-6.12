@@ -2,7 +2,7 @@
 
 Linux 6.12 board-support port for **TaishanPi 4M / TSPI-4M (RK3588)**, based on the **ATK DLRK3572 Linux 6.12 SDK**.
 
-> **English summary:** Board-support port for TaishanPi 4M (RK3588) on the ATK DLRK3572 Linux 6.12 SDK. Kernel 6.12.81, Buildroot 2026.02.3 and Ubuntu 24.04 server images have been built; the Ubuntu image has been flashed and booted on the board. RTL8852CE WiFi scanning and a 1 TB NVMe drive have been validated. Remaining peripheral bring-up and the public source/license packaging are still in progress.
+> **English summary:** Board-support port for TaishanPi 4M (RK3588) on the ATK DLRK3572 Linux 6.12 SDK. Kernel 6.12.81, Buildroot 2026.02.3 and Ubuntu 24.04 server images have been built; the Ubuntu image has been flashed and booted on the board. RTL8852CE WiFi connectivity/Internet access and a 1 TB NVMe drive have been validated. Remaining peripheral bring-up and the public source/license packaging are still in progress.
 
 > **当前仓库状态：** 本仓库当前提交的是项目说明（README）；板级源码（内核 DTS/defconfig、Buildroot 配置与 overlay、Ubuntu 集成补丁）和 LICENSE 正在整理/确认版权与许可，随后补充。本仓库**不包含** ATK/Rockchip 的完整 SDK、预编译二进制、厂商工具或文档。
 
@@ -74,7 +74,7 @@ Linux 6.12 board-support port for **TaishanPi 4M / TSPI-4M (RK3588)**, based on 
   - 驱动 `rtw89_8852ce` 已加载；固件 `rtw8852c_fw-1.bin` 加载成功（版本 `0.27.122.0`）
   - 能扫描到附近 AP；`rfkill` 已无 hardware block
   - 使用了一个板级 workaround：`rtw89_core.ignore_hw_rfkill=1`（见“已知技术要点”）
-  - 尚未做实际关联/上网测试；NetworkManager 当前将主接口显示为 unavailable，但扫描正常
+  - 已成功关联 WPA2 热点，DHCP 获取地址、DNS 解析和外网 HTTPS 访问均正常；NetworkManager 通过 `p2p0` 接口完成关联，`wlP2p33s0` 仍显示 unavailable
 - **NVMe**：
   - 1 TB Micron NVMe（`MTFDHBM1T0TDP`）已识别，PCIe 3.0 x4
   - 分区：16M Microsoft reserved + 约 954G NTFS（卷标“新加卷”）
@@ -88,7 +88,7 @@ Linux 6.12 board-support port for **TaishanPi 4M / TSPI-4M (RK3588)**, based on 
 
 | 项目 | 状态 |
 |---|---|
-| 硬件上板验证 | ⏳ 已开始：Ubuntu 启动、ADB、WiFi 扫描、NVMe 只读已通过；显示/触摸/摄像头/以太网/CAN/风扇/音频、WiFi 实际连接、NVMe 读写仍待验证 |
+| 硬件上板验证 | ⏳ 已开始：Ubuntu 启动、ADB、WiFi 扫描与实际上网、NVMe 只读已通过；显示/触摸/摄像头/以太网/CAN/风扇/音频、NVMe 读写仍待验证 |
 | U-Boot 泰山派专属配置 | ⚠️ 未移植；通用配置已能启动 Ubuntu；串口日志未抓取 |
 | Ubuntu 桌面（gnome） | ⏳ 构建脚本/defconfig 已准备，尚未整编 |
 | Debian | ⏳ 板级 defconfig 已准备，尚未整编 |
@@ -175,7 +175,7 @@ nmcli device wifi list
 ## 6. Roadmap
 
 1. 补充板级源码 overlay 与 LICENSE（待版权/许可确认）。
-2. 完成硬件 bring-up：显示/触摸/摄像头/音频/以太网/CAN/风扇，WiFi 实际关联，NVMe 读写（先处理 NTFS dirty），以及带串口的 U-Boot/内核日志。
+2. 完成硬件 bring-up：显示/触摸/摄像头/音频/以太网/CAN/风扇，NVMe 读写（先处理 NTFS dirty），以及带串口的 U-Boot/内核日志。
 3. 评估是否移植泰山派专属 U-Boot 配置。
 4. 用最新的 RTL8852CE 支持、固件和 `bcmdhd` 清理重新构建 Ubuntu/Buildroot 镜像，并重新烧录验证。
 5. 补充 Ubuntu gnome 与 Debian 构建验证。
