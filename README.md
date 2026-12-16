@@ -74,7 +74,8 @@ Linux 6.12 board-support port for **TaishanPi 4M / TSPI-4M (RK3588)**, based on 
   - 驱动 `rtw89_8852ce` 已加载；固件 `rtw8852c_fw-1.bin` 加载成功（版本 `0.27.122.0`）
   - 能扫描到附近 AP；`rfkill` 已无 hardware block
   - 使用了一个板级 workaround：`rtw89_core.ignore_hw_rfkill=1`（见“已知技术要点”）
-  - 已成功关联 WPA2 热点，DHCP 获取地址、DNS 解析和外网 HTTPS 访问均正常；NetworkManager 通过 `p2p0` 接口完成关联，`wlP2p33s0` 仍显示 unavailable
+  - 已成功关联 WPA2 热点，DHCP 获取地址、DNS 解析和外网 HTTPS 访问均正常；主接口固定为 `wlan0`，重启后自动连接验证通过
+  - P2P 接口 `p2p0` 设为 unmanaged 且保持 down，不再抢占主接口；systemd `.link` 文件固定 `wlan0`/`p2p0` 命名，NetworkManager 只使用 `wlan0`
 - **NVMe**：
   - 1 TB Micron NVMe（`MTFDHBM1T0TDP`）已识别，PCIe 3.0 x4
   - 分区：16M Microsoft reserved + 约 954G NTFS（卷标“新加卷”）
@@ -111,6 +112,10 @@ Linux 6.12 board-support port for **TaishanPi 4M / TSPI-4M (RK3588)**, based on 
   - 主线的 `rtw89` 驱动在当前板子上读到 hardware RFKILL blocked；而板级 DTS 的 `wireless-wlan` 节点只有 `wifi_chip_type`，没有 WiFi 电源/复位/射频 GPIO。当前采用 **板级 workaround**：在 `rtw89_core` 增加 `ignore_hw_rfkill` 参数，并通过 `/etc/modprobe.d/rtw89.conf` 设置 `ignore_hw_rfkill=1`。这不是上游标准修复，后续应根据原理图确认 W_DISABLE/射频控制 GPIO，再改成正确的 DTS/GPIO 方案。
   - 板级配置中已移除 `CONFIG_BCMDHD_PCIE=y` 并显式 `# CONFIG_BCMDHD is not set`，后续内核构建不再选择 Broadcom `bcmdhd`。当前板子上运行的内核镜像仍是此前构建的版本；重新构建并更新内核/镜像后该清理才会完全生效。
   - 蓝牙侧 `hci0` 已识别，但缺少 `rtl_bt/rtl8852cu_fw*.bin`，蓝牙尚未工作（本次只处理 WiFi）。
+- **WiFi 接口命名与 NetworkManager**：
+  - 当前系统会同时出现物理接口和 P2P 接口（`p2p0`），二者在 udev 可预测命名下可能竞争 `wlP2p33s0`（`wl` + PCI domain 2 + bus 33 + slot 0）名称，导致 NetworkManager 误用 P2P 接口。当前用 systemd `.link` 文件固定物理接口为 `wlan0`、P2P 接口为 `p2p0`。
+  - NetworkManager 1.46 不支持 `wifi.p2p-disabled` 配置项；当前在 `/etc/NetworkManager/conf.d/` 中使用 `[keyfile] unmanaged-devices=interface-name:p2p0`，让主接口 `wlan0` 正常连接。
+  - 该方案在重启后验证通过：`wlan0` 自动连接，`p2p0` 为 unmanaged/down，Internet 访问正常。
 - **NVMe**：
   - 盘上 NTFS 卷带有 dirty 标志，内核提示 `volume is dirty and "force" flag is not set`，拒绝读写挂载；只读挂载可正常读取
   - 没有 `hiberfil.sys`，存在约 45G 的 `pagefile.sys`
@@ -164,9 +169,10 @@ Linux 6.12 board-support port for **TaishanPi 4M / TSPI-4M (RK3588)**, based on 
 
 ### 5.5 当前 Ubuntu 上的 WiFi 验证
 
-当前运行的 Ubuntu 系统已手工安装 RTL8852CE 驱动模块、较新固件和 modprobe 配置。验证方式：
+当前运行的 Ubuntu 系统已手工安装 RTL8852CE 驱动模块、较新固件和 modprobe 配置；主 WiFi 接口已固定为 `wlan0`，P2P 接口 `p2p0` 不再由 NetworkManager 管理。验证方式：
 
 ```bash
+nmcli device status
 nmcli device wifi list
 ```
 
