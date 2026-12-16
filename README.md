@@ -127,8 +127,9 @@ LICENSE, NOTICE, LICENSES/, .gitattributes, .gitignore
   - PCIe 链路为 Gen3 x4（8 GT/s x4）；fio 文件级测速（NTFS3，`direct=1`，QD32）：4G 顺序写约 1720 MiB/s、顺序读约 1903 MiB/s；4K 随机读约 186k IOPS / 728 MiB/s，4K 随机写约 158k IOPS / 617 MiB/s
 - **USB 3.0 / 固态 U 盘**：
   - USB 3.0 接口识别到 SMI SM2320G 主控的 JHK TAS20-128GB，协商 SuperSpeed 5Gbps（5000M），使用 UAS 驱动
-  - fio 文件级测速（ext4，8G 文件，1M block，QD32，`direct=1`）：顺序读约 **406 MiB/s（425 MB/s）**；顺序写平均约 **232 MiB/s**，写入前段约 390 MiB/s，约 3.5–4G 后 SLC cache 用尽降到约 175–185 MiB/s
-  - 425 MB/s 的顺序读已接近 USB 3.0 5Gbps/UAS 的实际接口上限；持续写入速度受 U 盘自身 SLC cache/主控限制
+  - 第一个口（Bus 002，xhci-hcd.6）fio 文件级测速（ext4，8G 文件，1M block，QD32，`direct=1`）：顺序读约 **406 MiB/s（425 MB/s）**；顺序写平均约 **232 MiB/s**，写入前段约 390 MiB/s，约 3.5–4G 后 SLC cache 用尽降到约 175–185 MiB/s
+  - 换到第二个 USB 3.0 口（Bus 004，xhci-hcd.7）复测：仍为 5000M/UAS；顺序读约 **399 MiB/s（418 MB/s）**，顺序写平均约 **230 MiB/s**，前段约 381–384 MiB/s、后段约 177–185 MiB/s，与第一个口基本一致
+  - 两个口的顺序读已接近 USB 3.0 5Gbps/UAS 的实际接口上限；持续写入速度受 U 盘自身 SLC cache/主控限制
   - 测试文件已删除，U 盘已卸载，恢复为测试前状态
 - **串口**：当前未接 USB-TTL，因此没有抓到 U-Boot/内核早期串口日志
 - **原有 Android**：上板前板子运行 Android 14 userdebug；在烧录 Linux 前已在开发机备份 GPT、`boot`、`recovery`、`super`、`dtbo`、`vbmeta`、`uboot`、`trust`、`security`、`metadata` 等分区（`userdata` 未做完整 raw 备份）。备份不在本仓库中
