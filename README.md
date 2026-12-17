@@ -93,7 +93,7 @@ LICENSE, NOTICE, LICENSES/, .gitattributes, .gitignore
 | 内核 6.12.81 + `tspi-4m` DTS | ✅ 已适配并编译通过；已上板运行 |
 | 内核板级 defconfig（`tspi_4m_defconfig`） | ✅ 已移植并验证（GT9XX、GC8613、CAN/CANFD、PPP、QMI_WWAN、PWM fan、LED trigger、netfilter、Mali 等）；已加入 RTW89/8852CE；已移除 Broadcom `bcmdhd` 板级选择 |
 | kernel-modules / linux-headers | ✅ 已生成（模块目录 `6.12.81`，arm64 headers deb）；已额外生成 rtw89 模块 |
-| U-Boot 2025.04 | ✅ TSPI-4M 板级 U-Boot（RK806/RK860 电源、eMMC/SD、双 RTL8211F、HYM8563 RTC、USB host/OTG）已构建并烧写；`CONFIG_DM_KERNEL_DTB` 与 `CONFIG_OF_DTB_PROPS_REMOVE` 关闭，控制 DTB 的全部 pcfg pinconf 节点已保留；镜像 SHA256 `949921c1ac568b8c800a077d7d91bcb2b85fa7354b46496af96779b41cca8801`，eMMC 回读一致，冷启动及重启均进入 Ubuntu 6.12.81（ADB 验证）；最终版串口启动日志尚未重抓 |
+| U-Boot 2025.04 | ✅ TSPI-4M 板级 U-Boot（RK806/RK860 电源、eMMC/SD、双 RTL8211F、HYM8563 RTC、USB host/OTG）已构建并烧写；`CONFIG_DM_KERNEL_DTB` 与 `CONFIG_OF_DTB_PROPS_REMOVE` 关闭，控制 DTB 的全部 pcfg pinconf 节点已保留；镜像 SHA256 `949921c1ac568b8c800a077d7d91bcb2b85fa7354b46496af96779b41cca8801`，eMMC 回读一致，冷启动及重启均进入 Ubuntu 6.12.81（ADB 验证）；最终版串口启动日志已抓取，RK860 电压读取、RK806 SPI2 ID、eMMC HS400ES、网口 eth0/eth1 均正常，Linux 启动到登录提示；仅保留 RK860 可选 GPIO 和无 VOLUMEUP 按键的非致命提示 |
 | Buildroot rootfs | ✅ `tspi_4m_defconfig` + LCKFB 板级 overlay 构建成功（rootfs 约 1.3G）；overlay 不随本仓库发布 |
 | recovery | ✅ 使用 6.12 `rockchip/ota/recovery.config`（updateEngine）构建成功（recovery.img 约 57M） |
 | Buildroot firmware / update.img | ✅ 打包成功（update.img 约 1.5G）；未上板验证 |
@@ -147,7 +147,7 @@ LICENSE, NOTICE, LICENSES/, .gitattributes, .gitignore
   - 换到 USB 2.0 口（Bus 007 的 7-1.3，480M，回退到 usb-storage 而非 UAS）复测（2G 文件）：顺序写约 30.3 MiB/s（31.8 MB/s），顺序读约 33.1 MiB/s（34.8 MB/s），符合 USB 2.0 High-Speed 的正常水平
   - 再换到同一 USB 2.0 Hub 的另一个口（7-1.4，480M/usb-storage）复测：顺序写约 31.7 MiB/s（33.2 MB/s），顺序读约 33.2 MiB/s（34.9 MB/s），与第一个 USB 2.0 口基本一致
   - 测试文件已删除，U 盘已卸载，恢复为测试前状态
-- **串口**：已通过 CH340 USB-TTL 在 1500000 8N1 抓到 U-Boot SPL/U-Boot、Linux 6.12.81 内核、systemd 到登录提示的完整启动日志；这是切换 TSPI U-Boot 之前的记录。切换 TSPI U-Boot 后抓到的是修复前版本因 PMIC SPI 读失败而进入 `download` 循环的日志；最终 pcfg 修复版尚未重新接串口抓取；日志未提交到仓库
+- **串口**：已通过 CH340 USB-TTL（1500000 8N1）抓到切换 TSPI U-Boot 之前的通用 U-Boot 启动日志、修复前版本的 `download` 循环日志，以及最终 pcfg 修复版的完整 U-Boot→Linux 启动日志 `boot-serial-final-pcfgfix.log`；最终版中 RK860 I2C 电压读取、RK806 SPI2 ID、eMMC HS400ES、eth0/eth1 均正常，Linux 启动到登录提示。日志均未提交到仓库
 - **原有 Android**：上板前板子运行 Android 14 userdebug；在烧录 Linux 前已在开发机备份 GPT、`boot`、`recovery`、`super`、`dtbo`、`vbmeta`、`uboot`、`trust`、`security`、`metadata` 等分区（`userdata` 未做完整 raw 备份）。备份不在本仓库中
 
 尚未完整验证的外设：HDMI/DP/MIPI 显示、触摸、音频、MIPI 摄像头、CAN、风扇、NPU/GPU/VPU 的功能性测试；双网口外接交换机/路由器的 DHCP 和网络连通性也待验证。摄像头相关的 `rkcif` 日志中有 sensor 未连接的告警（当前未接摄像头）。
@@ -190,7 +190,7 @@ LICENSE, NOTICE, LICENSES/, .gitattributes, .gitignore
   - 没有 `hiberfil.sys`，存在约 45G 的 `pagefile.sys`。
   - 在板子上安装 `ntfs-3g` 后执行 `ntfsfix -d /dev/nvme0n1p2`，再用 `mount -t ntfs3 -o rw /dev/nvme0n1p2 /mnt/nvme` 挂载成功；写入、读取、删除测试文件均通过，全程未使用 `force`。
   - `ntfsfix` 只清 dirty 标志，不等同于完整 `chkdsk`；如果 Windows 侧存在真实文件系统损坏，仍建议在 Windows 上检查。当前 `/mnt/nvme` 是手工挂载，重启后不会自动挂载。
-- 已通过 CH340 USB-TTL 抓到 U-Boot SPL/U-Boot、内核和 systemd 登录阶段的串口启动日志（1500000 8N1）；该日志属于切换 TSPI U-Boot 之前的通用 U-Boot 启动；切换后抓到过修复前版本的启动循环日志，最终 pcfg 修复版尚未重抓；切换前的日志保存在 `boot-serial.log`，均未提交到仓库。
+- 已通过 CH340 USB-TTL 抓到切换 TSPI U-Boot 之前的通用 U-Boot 启动日志、修复前版本的启动循环日志，以及最终 pcfg 修复版的完整 U-Boot→Linux 启动日志（`boot-serial-final-pcfgfix.log`）；最终版中 RK860/RK806、eMMC、双网口初始化正常，Linux 启动到登录提示；切换前的日志保存在 `boot-serial.log`，均未提交到仓库。
 
 ## 6. 使用说明
 

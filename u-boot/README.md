@@ -124,10 +124,14 @@ both booted Linux 6.12.81 from eMMC without entering the download loop.
 - Verified for this image: U-Boot build; FIT configuration `rk3588-tspi-4m`;
   board DTB model `TSPI-4M Board`; all referenced pinconf nodes present;
   flashing; eMMC partition readback hash; cold boot and `adb reboot` into
-  Ubuntu Linux 6.12.81; ADB connectivity.
-- Not yet verified on the U-Boot side: a final serial boot log of this image,
-  booting U-Boot from microSD, and U-Boot Ethernet/USB/RTC functional tests.
-  The serial console was not connected when this image booted.
+  Ubuntu Linux 6.12.81; ADB connectivity; final CH340 serial boot log at
+  1500000 8N1 from SPL through Linux login. U-Boot reads RK8602/3 voltages
+  over I2C, reports RK806 SPI2 ID `2`, initializes eMMC as HS400ES, enumerates
+  both GMACs (`eth1`/`eth0`), and boots the FIT kernel.
+- The final serial log still contains non-fatal `vsel-gpios`/`en-gpios` lookups
+  for RK860 and a missing KEY_VOLUMEUP button lookup. These do not affect boot.
+- Not yet verified on the U-Boot side: booting U-Boot from microSD, and
+  U-Boot Ethernet/USB/RTC functional tests.
 - Linux WiFi/Bluetooth/network validations were done with the earlier U-Boot
   image and were not repeated after this U-Boot swap.
 
