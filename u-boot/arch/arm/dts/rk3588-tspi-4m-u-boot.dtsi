@@ -335,4 +335,263 @@
 	bootph-all;
 };
 
+/* Keep the pinmux groups used by the TSPI board in the U-Boot DTB */
+&i2c0m2_xfer {
+	bootph-all;
+};
+
+&i2c1m2_xfer {
+	bootph-all;
+};
+
+&spi2m2_cs0 {
+	bootph-all;
+};
+
+&spi2m2_pins {
+	bootph-all;
+};
+
+&pmic_pins {
+	bootph-all;
+};
+
+&gmac0_miim {
+	bootph-all;
+};
+
+&gmac0_tx_bus2 {
+	bootph-all;
+};
+
+&gmac0_rx_bus2 {
+	bootph-all;
+};
+
+&gmac0_rgmii_clk {
+	bootph-all;
+};
+
+&gmac0_rgmii_bus {
+	bootph-all;
+};
+
+&gmac1_miim {
+	bootph-all;
+};
+
+&gmac1_tx_bus2 {
+	bootph-all;
+};
+
+&gmac1_rx_bus2 {
+	bootph-all;
+};
+
+&gmac1_rgmii_clk {
+	bootph-all;
+};
+
+&gmac1_rgmii_bus {
+	bootph-all;
+};
+
+&sdmmc_clk {
+	bootph-all;
+};
+
+&sdmmc_cmd {
+	bootph-all;
+};
+
+&sdmmc_det {
+	bootph-all;
+};
+
+&sdmmc_bus4 {
+	bootph-all;
+};
+
+&uart2m0_xfer {
+	bootph-all;
+};
+
+&pcfg_pull_none {
+	bootph-all;
+};
+
+&pcfg_pull_up {
+	bootph-all;
+};
+
+&pcfg_pull_down {
+	bootph-all;
+};
+
+&pcfg_pull_none_drv_level_0 {
+	bootph-all;
+};
+&pcfg_pull_none_drv_level_1 {
+	bootph-all;
+};
+&pcfg_pull_none_drv_level_2 {
+	bootph-all;
+};
+&pcfg_pull_none_drv_level_3 {
+	bootph-all;
+};
+&pcfg_pull_none_drv_level_4 {
+	bootph-all;
+};
+&pcfg_pull_none_drv_level_5 {
+	bootph-all;
+};
+&pcfg_pull_none_drv_level_6 {
+	bootph-all;
+};
+&pcfg_pull_none_drv_level_7 {
+	bootph-all;
+};
+&pcfg_pull_none_drv_level_8 {
+	bootph-all;
+};
+&pcfg_pull_none_drv_level_9 {
+	bootph-all;
+};
+&pcfg_pull_none_drv_level_10 {
+	bootph-all;
+};
+&pcfg_pull_none_drv_level_11 {
+	bootph-all;
+};
+&pcfg_pull_none_drv_level_12 {
+	bootph-all;
+};
+&pcfg_pull_none_drv_level_13 {
+	bootph-all;
+};
+&pcfg_pull_none_drv_level_14 {
+	bootph-all;
+};
+&pcfg_pull_none_drv_level_15 {
+	bootph-all;
+};
+&pcfg_pull_up_drv_level_0 {
+	bootph-all;
+};
+&pcfg_pull_up_drv_level_1 {
+	bootph-all;
+};
+&pcfg_pull_up_drv_level_2 {
+	bootph-all;
+};
+&pcfg_pull_up_drv_level_3 {
+	bootph-all;
+};
+&pcfg_pull_up_drv_level_4 {
+	bootph-all;
+};
+&pcfg_pull_up_drv_level_5 {
+	bootph-all;
+};
+&pcfg_pull_up_drv_level_6 {
+	bootph-all;
+};
+&pcfg_pull_up_drv_level_7 {
+	bootph-all;
+};
+&pcfg_pull_up_drv_level_8 {
+	bootph-all;
+};
+&pcfg_pull_up_drv_level_9 {
+	bootph-all;
+};
+&pcfg_pull_up_drv_level_10 {
+	bootph-all;
+};
+&pcfg_pull_up_drv_level_11 {
+	bootph-all;
+};
+&pcfg_pull_up_drv_level_12 {
+	bootph-all;
+};
+&pcfg_pull_up_drv_level_13 {
+	bootph-all;
+};
+&pcfg_pull_up_drv_level_14 {
+	bootph-all;
+};
+&pcfg_pull_up_drv_level_15 {
+	bootph-all;
+};
+&pcfg_pull_down_drv_level_0 {
+	bootph-all;
+};
+&pcfg_pull_down_drv_level_1 {
+	bootph-all;
+};
+&pcfg_pull_down_drv_level_2 {
+	bootph-all;
+};
+&pcfg_pull_down_drv_level_3 {
+	bootph-all;
+};
+&pcfg_pull_down_drv_level_4 {
+	bootph-all;
+};
+&pcfg_pull_down_drv_level_5 {
+	bootph-all;
+};
+&pcfg_pull_down_drv_level_6 {
+	bootph-all;
+};
+&pcfg_pull_down_drv_level_7 {
+	bootph-all;
+};
+&pcfg_pull_down_drv_level_8 {
+	bootph-all;
+};
+&pcfg_pull_down_drv_level_9 {
+	bootph-all;
+};
+&pcfg_pull_down_drv_level_10 {
+	bootph-all;
+};
+&pcfg_pull_down_drv_level_11 {
+	bootph-all;
+};
+&pcfg_pull_down_drv_level_12 {
+	bootph-all;
+};
+&pcfg_pull_down_drv_level_13 {
+	bootph-all;
+};
+&pcfg_pull_down_drv_level_14 {
+	bootph-all;
+};
+&pcfg_pull_down_drv_level_15 {
+	bootph-all;
+};
+&pcfg_pull_up_smt {
+	bootph-all;
+};
+&pcfg_pull_down_smt {
+	bootph-all;
+};
+&pcfg_pull_none_smt {
+	bootph-all;
+};
+&pcfg_pull_none_drv_level_0_smt {
+	bootph-all;
+};
+&pcfg_output_high {
+	bootph-all;
+};
+&pcfg_output_low {
+	bootph-all;
+};
+&gic {
+	bootph-all;
+};
+
 

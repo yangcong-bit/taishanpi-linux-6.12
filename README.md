@@ -2,7 +2,7 @@
 
 Linux 6.12 board-support port for **TaishanPi 4M / TSPI-4M (RK3588)**, based on the **ATK DLRK3572 Linux 6.12 SDK**.
 
-> **English summary:** Board-support port for TaishanPi 4M (RK3588) on the ATK DLRK3572 Linux 6.12 SDK. Kernel 6.12.81, Buildroot 2026.02.3 and Ubuntu 24.04 server images have been built; the Ubuntu image has been flashed and booted on the board. RTL8852CE WiFi connectivity/Internet access (boot-time SER resolved by using the 2026-10-19 fw-2), Bluetooth (RTL8852CU) firmware loading, a 1 TB NTFS NVMe drive (read/write after clearing the dirty flag with `ntfsfix`), dual-GbE port-to-port loopback throughput (about 941 Mbit/s in each direction) and a USB 3.0 SuperSpeed SSD (about 425 MB/s sequential read) have been validated. A TSPI-4M U-Boot board port covering the RK806/RK860 power tree, eMMC/SD, dual RTL8211F Ethernet, HYM8563 RTC and USB host/OTG has also been built and flashed; U-Boot now uses its own board DTB with `CONFIG_DM_KERNEL_DTB` disabled. This repository now contains the board-level configuration and port extras; LCKFB scripts and the Buildroot rootfs overlay are intentionally not redistributed. Remaining peripheral bring-up is still in progress.
+> **English summary:** Board-support port for TaishanPi 4M (RK3588) on the ATK DLRK3572 Linux 6.12 SDK. Kernel 6.12.81, Buildroot 2026.02.3 and Ubuntu 24.04 server images have been built; the Ubuntu image has been flashed and booted on the board. RTL8852CE WiFi connectivity/Internet access (boot-time SER resolved by using the 2026-10-19 fw-2), Bluetooth (RTL8852CU) firmware loading, a 1 TB NTFS NVMe drive (read/write after clearing the dirty flag with `ntfsfix`), dual-GbE port-to-port loopback throughput (about 941 Mbit/s in each direction) and a USB 3.0 SuperSpeed SSD (about 425 MB/s sequential read) have been validated. A TSPI-4M U-Boot board port covering the RK806/RK860 power tree, eMMC/SD, dual RTL8211F Ethernet, HYM8563 RTC and USB host/OTG has also been built, flashed and validated; U-Boot now uses its own board DTB with `CONFIG_DM_KERNEL_DTB` disabled and boots the board to Linux. This repository now contains the board-level configuration and port extras; LCKFB scripts and the Buildroot rootfs overlay are intentionally not redistributed. Remaining peripheral bring-up is still in progress.
 
 > **当前仓库状态：** 本仓库包含 TSPI-4M 的板级配置（含 U-Boot DTS/defconfig、内核 DTS/defconfig、Buildroot 与设备板级配置）、移植补丁和 RTL8852CE/RTL8852CU 相关 extras。根据 LCKFB 的许可范围，**LCKFB 的 Ubuntu/构建脚本、SDK 工具、Buildroot rootfs overlay 等非板级脚本文件不包含在本仓库中**，需从 LCKFB 泰山派 6.1 SDK 获取。ATK/Rockchip 的完整 SDK 也不包含在仓库中。
 
@@ -12,7 +12,7 @@ Linux 6.12 board-support port for **TaishanPi 4M / TSPI-4M (RK3588)**, based on 
 
 - 目标板：泰山派 4M / TSPI-4M（RK3588）
 - 内核：Linux **6.12.81**，板级设备树 `tspi-4m`
-- U-Boot：**2025.04**（TSPI-4M 板级 DTS/defconfig，RK806/RK860 电源、eMMC/SD、双网口、RTC、USB host/OTG；`CONFIG_DM_KERNEL_DTB` 关闭；已烧写）
+- U-Boot：**2025.04**（TSPI-4M 板级 DTS/defconfig，RK806/RK860 电源、eMMC/SD、双网口、RTC、USB host/OTG；`CONFIG_DM_KERNEL_DTB` 关闭；已烧写并验证启动）
 - Buildroot：**2026.02.3**
 - Ubuntu：**24.04 LTS**（server）
 - 无线：M.2 E-Key **RTL8852CE**（PCIe WiFi 6E）
@@ -93,7 +93,7 @@ LICENSE, NOTICE, LICENSES/, .gitattributes, .gitignore
 | 内核 6.12.81 + `tspi-4m` DTS | ✅ 已适配并编译通过；已上板运行 |
 | 内核板级 defconfig（`tspi_4m_defconfig`） | ✅ 已移植并验证（GT9XX、GC8613、CAN/CANFD、PPP、QMI_WWAN、PWM fan、LED trigger、netfilter、Mali 等）；已加入 RTW89/8852CE；已移除 Broadcom `bcmdhd` 板级选择 |
 | kernel-modules / linux-headers | ✅ 已生成（模块目录 `6.12.81`，arm64 headers deb）；已额外生成 rtw89 模块 |
-| U-Boot 2025.04 | ✅ TSPI-4M 板级 U-Boot（RK806/RK860 电源、eMMC/SD、双 RTL8211F、HYM8563 RTC、USB host/OTG）已构建并烧写；`CONFIG_DM_KERNEL_DTB` 关闭，使用自身 DTB；eMMC 读回 SHA256 匹配，启动 Ubuntu 成功；串口日志尚未在最终版本后重抓 |
+| U-Boot 2025.04 | ✅ TSPI-4M 板级 U-Boot（RK806/RK860 电源、eMMC/SD、双 RTL8211F、HYM8563 RTC、USB host/OTG）已构建并烧写；`CONFIG_DM_KERNEL_DTB` 与 `CONFIG_OF_DTB_PROPS_REMOVE` 关闭，控制 DTB 的全部 pcfg pinconf 节点已保留；镜像 SHA256 `949921c1ac568b8c800a077d7d91bcb2b85fa7354b46496af96779b41cca8801`，eMMC 回读一致，冷启动及重启均进入 Ubuntu 6.12.81（ADB 验证）；最终版串口启动日志尚未重抓 |
 | Buildroot rootfs | ✅ `tspi_4m_defconfig` + LCKFB 板级 overlay 构建成功（rootfs 约 1.3G）；overlay 不随本仓库发布 |
 | recovery | ✅ 使用 6.12 `rockchip/ota/recovery.config`（updateEngine）构建成功（recovery.img 约 57M） |
 | Buildroot firmware / update.img | ✅ 打包成功（update.img 约 1.5G）；未上板验证 |
@@ -147,7 +147,7 @@ LICENSE, NOTICE, LICENSES/, .gitattributes, .gitignore
   - 换到 USB 2.0 口（Bus 007 的 7-1.3，480M，回退到 usb-storage 而非 UAS）复测（2G 文件）：顺序写约 30.3 MiB/s（31.8 MB/s），顺序读约 33.1 MiB/s（34.8 MB/s），符合 USB 2.0 High-Speed 的正常水平
   - 再换到同一 USB 2.0 Hub 的另一个口（7-1.4，480M/usb-storage）复测：顺序写约 31.7 MiB/s（33.2 MB/s），顺序读约 33.2 MiB/s（34.9 MB/s），与第一个 USB 2.0 口基本一致
   - 测试文件已删除，U 盘已卸载，恢复为测试前状态
-- **串口**：已通过 CH340 USB-TTL 在 1500000 8N1 抓到 U-Boot SPL/U-Boot、Linux 6.12.81 内核、systemd 到登录提示的完整启动日志；这是切换 TSPI U-Boot 之前的记录，切换后尚未重新接串口抓取；日志未提交到仓库
+- **串口**：已通过 CH340 USB-TTL 在 1500000 8N1 抓到 U-Boot SPL/U-Boot、Linux 6.12.81 内核、systemd 到登录提示的完整启动日志；这是切换 TSPI U-Boot 之前的记录。切换 TSPI U-Boot 后抓到的是修复前版本因 PMIC SPI 读失败而进入 `download` 循环的日志；最终 pcfg 修复版尚未重新接串口抓取；日志未提交到仓库
 - **原有 Android**：上板前板子运行 Android 14 userdebug；在烧录 Linux 前已在开发机备份 GPT、`boot`、`recovery`、`super`、`dtbo`、`vbmeta`、`uboot`、`trust`、`security`、`metadata` 等分区（`userdata` 未做完整 raw 备份）。备份不在本仓库中
 
 尚未完整验证的外设：HDMI/DP/MIPI 显示、触摸、音频、MIPI 摄像头、CAN、风扇、NPU/GPU/VPU 的功能性测试；双网口外接交换机/路由器的 DHCP 和网络连通性也待验证。摄像头相关的 `rkcif` 日志中有 sensor 未连接的告警（当前未接摄像头）。
@@ -172,7 +172,7 @@ LICENSE, NOTICE, LICENSES/, .gitattributes, .gitignore
 - Ubuntu 构建系统来自 6.1 泰山派 SDK；开发过程中对 LCKFB 的 6.1 Ubuntu 脚本做了 6.12 适配（原生 aarch64 主机跳过 QEMU 注册、apt 下载缓存复用、内核模块和 linux-headers 安装进 Ubuntu rootfs、默认账号首次登录强制改密、6.12 构建钩子等）。**这些脚本不在本仓库内**，需要从 LCKFB 6.1 SDK 获取并参照上述改动自行适配。
 - 6.12 SDK 缺少的 `base/recovery.config` 不要自行从 6.1 复制；另有 `external/rkupdate` 缺失时也不要启用 RKUPDATE。
 - 默认账号（开发用）：Ubuntu `lckfb/lckfb`、`root/root`；首次交互登录强制改密。串口自动登录会绕过密码校验。镜像使用测试密钥、未做量产签名，**不要直接用于量产**。
-- **U-Boot**：2025.04，`RK_UBOOT_CFG="tspi_4m"`；TSPI 控制 DTS/overlay 已加入 RK806（SPI2，完整 regulator 树）、RK8602/3 CPU big/NPU 电源、固定电源轨、eMMC/SD、双 RTL8211F GMAC、HYM8563 RTC 和 USB host/OTG。`CONFIG_DM_KERNEL_DTB` 已关闭，U-Boot 直接使用自身 DTB；6.1 SDK 的 U-Boot 本身没有 TSPI DTS。显示/音频/摄像头/PCIe/WiFi/BT/Type-C PD 仍由 Linux 内核 DTB 管理，不属于 U-Boot 引导初始化范围。
+- **U-Boot**：2025.04，`RK_UBOOT_CFG="tspi_4m"`；TSPI 控制 DTS/overlay 已加入 RK806（SPI2，完整 regulator 树）、RK8602/3 CPU big/NPU 电源、固定电源轨、eMMC/SD、双 RTL8211F GMAC、HYM8563 RTC 和 USB host/OTG。`CONFIG_DM_KERNEL_DTB` 已关闭，并关闭 `CONFIG_OF_DTB_PROPS_REMOVE`；U-Boot 直接使用自身 DTB。控制 DTB 的 pinctrl 组和全部 pinconf（`pcfg_*`）节点已加 `bootph-all`；`fdtgrep` 不会仅因 phandle 引用而保留被引用的 pcfg 节点，缺少这些节点会导致 I2C0/SPI2 引脚配置无效、RK806 读 ID 失败并触发 `download` 启动循环。6.1 SDK 的 U-Boot 本身没有 TSPI DTS。显示/音频/摄像头/PCIe/WiFi/BT/Type-C PD 仍由 Linux 内核 DTB 管理，不属于 U-Boot 引导初始化范围。
 - **RTL8852CE WiFi**：
   - 板级内核配置启用 `CONFIG_RTW89=m`、`CONFIG_RTW89_8852CE=m`；需要生成 `rtw89_core`、`rtw89_pci`、`rtw89_8852c`、`rtw89_8852ce` 模块。
   - 固件使用 `rtw89/rtw8852c_fw-1.bin`、`rtw8852c_fw.bin` 和 **linux-firmware 2026-10-19 的 `rtw8852c_fw-2.bin`**；最新版 fw-2 在启动时会触发 SER `0xffffff92`，回退后 SER 计数为 0。Ubuntu 自带的 2024 版固件会出现 `parse fw header fail`。
@@ -190,7 +190,7 @@ LICENSE, NOTICE, LICENSES/, .gitattributes, .gitignore
   - 没有 `hiberfil.sys`，存在约 45G 的 `pagefile.sys`。
   - 在板子上安装 `ntfs-3g` 后执行 `ntfsfix -d /dev/nvme0n1p2`，再用 `mount -t ntfs3 -o rw /dev/nvme0n1p2 /mnt/nvme` 挂载成功；写入、读取、删除测试文件均通过，全程未使用 `force`。
   - `ntfsfix` 只清 dirty 标志，不等同于完整 `chkdsk`；如果 Windows 侧存在真实文件系统损坏，仍建议在 Windows 上检查。当前 `/mnt/nvme` 是手工挂载，重启后不会自动挂载。
-- 已通过 CH340 USB-TTL 抓到 U-Boot SPL/U-Boot、内核和 systemd 登录阶段的串口启动日志（1500000 8N1）；该日志属于切换 TSPI U-Boot 之前的通用 U-Boot 启动，切换后尚未重抓；本次日志保存在 `boot-serial.log`，未提交到仓库。
+- 已通过 CH340 USB-TTL 抓到 U-Boot SPL/U-Boot、内核和 systemd 登录阶段的串口启动日志（1500000 8N1）；该日志属于切换 TSPI U-Boot 之前的通用 U-Boot 启动；切换后抓到过修复前版本的启动循环日志，最终 pcfg 修复版尚未重抓；切换前的日志保存在 `boot-serial.log`，均未提交到仓库。
 
 ## 6. 使用说明
 
@@ -213,7 +213,7 @@ cp -a buildroot/. "$SDK_ROOT/buildroot/"
 cp -a device/. "$SDK_ROOT/device/"
 ```
 
-- 板级 defconfig 中已包含 `RK_UBOOT_CFG="tspi_4m"`；确认或更新该值后，可用 `./build.sh uboot` 构建新的 TSPI-4M U-Boot。`u-boot/configs/tspi_4m_defconfig` 已设置 `# CONFIG_DM_KERNEL_DTB is not set`，因此 U-Boot 使用自身板级 DTB；若希望恢复 Rockchip 默认的运行时内核 DTB 接管机制，可改回 `CONFIG_DM_KERNEL_DTB=y`。详细流程和烧写注意事项见 [u-boot/README.md](u-boot/README.md)。
+- 板级 defconfig 中已包含 `RK_UBOOT_CFG="tspi_4m"`；确认或更新该值后，可用 `./build.sh uboot` 构建新的 TSPI-4M U-Boot。`u-boot/configs/tspi_4m_defconfig` 已设置 `# CONFIG_DM_KERNEL_DTB is not set` 和 `# CONFIG_OF_DTB_PROPS_REMOVE is not set`，因此 U-Boot 使用自身板级 DTB 且保留 `clock-names`、`pinctrl-0` 等属性；若希望恢复 Rockchip 默认的运行时内核 DTB 接管机制，可改回 `CONFIG_DM_KERNEL_DTB=y`。详细流程和烧写注意事项见 [u-boot/README.md](u-boot/README.md)。
 - `device/rockchip/rk3588/` 和 `device/rockchip/.chips/rk3588/` 下都包含板级 defconfig；后者用于 SDK 的 `.chip` 配置选择。若 SDK 的 `.chip` 没指向 RK3588，可执行：
   ```bash
   ln -sfn .chips/rk3588 "$SDK_ROOT/device/rockchip/.chip"
