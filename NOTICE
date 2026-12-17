@@ -15,6 +15,9 @@ an official LCKFB, ATK or Rockchip release.
   included with LCKFB's permission. Their original copyright notices are
   preserved. LCKFB's build scripts and other non-board-configuration files are
   not included; see "Excluded content" below.
+- The TSPI-4M U-Boot files under `u-boot/` are derived from the U-Boot 2025.04
+  RK3588 EVB support. Their original SPDX and copyright notices are preserved;
+  the hardware initialization still follows the RK3588 EVB configuration.
 
 ## Base SDK
 
