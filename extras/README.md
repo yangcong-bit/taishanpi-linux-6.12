@@ -1,4 +1,4 @@
-# TSPI-4M / RTL8852CE Extras
+# TSPI-4M / RTL8852CE & RTL8852CU Extras
 
 These are additions made for the TaishanPi 4M Linux 6.12 port. They are not
 LCKFB board configuration; LCKFB's build scripts are not included anywhere in
@@ -29,9 +29,19 @@ this repository.
   - Pin the physical interface to `wlan0` and the P2P interface to `p2p0`.
   - Install in `/etc/systemd/network/`.
 - `firmware/rtw89/*.bin`
-  - RTL8852C firmware. Install in `/lib/firmware/rtw89/` (or `/usr/lib/firmware/rtw89/`).
+  - RTL8852C WiFi firmware. Install in `/lib/firmware/rtw89/` (or `/usr/lib/firmware/rtw89/`).
+  - **Use the 2026-10-19 `rtw8852c_fw-2.bin` included here**, not the newest
+    main-branch fw-2; the newer fw-2 triggered the boot-time `SER` log on this
+    board.
   - Upstream source, checksums and license details are in
     `firmware/rtw89/README.md`.
+- `firmware/rtl_bt/*.bin`
+  - RTL8852CU Bluetooth firmware and config. Install all files in
+    `/lib/firmware/rtl_bt/`.
+  - The kernel loads `rtl8852cu_fw_v2.bin` and `rtl8852cu_config.bin`; the
+    config is a copy of upstream's `rtl8761bu_config.bin` target.
+  - Upstream source, checksums and license details are in
+    `firmware/rtl_bt/README.md`.
 
 ## Kernel configuration
 
@@ -50,8 +60,8 @@ when working with the base SDK tree.
 - The WiFi interface naming/P2P behavior is specific to this board and its
   RTL8852CE module. `p2p0` remains present as an unmanaged, down P2P interface;
   NetworkManager uses `wlan0`.
-- The firmware files are third-party (Realtek / Linux firmware), redistributed
-  under their own license; they are not GPL.
+- The firmware files (WiFi and Bluetooth) are third-party (Realtek / Linux
+  firmware), redistributed under their own license; they are not GPL.
 - All other files in this directory are original contributions under
   GPL-2.0-or-later. `rtw89-ignore-hw-rfkill.patch` is provided under
   GPL-2.0 OR BSD-3-Clause, matching the upstream rtw89 source.

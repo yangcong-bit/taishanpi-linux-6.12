@@ -26,19 +26,19 @@ not an open-source license.
 
 ## Added work in this repository
 
-The files under `extras/` (RTL8852CE support, the `rtw89` hardware-rfkill
-workaround, udev/NetworkManager configuration, and integration patches) are
-original additions made for this port and are licensed under GPL-2.0-or-later,
-except:
+The files under `extras/` (RTL8852CE WiFi and RTL8852CU Bluetooth support, the
+`rtw89` hardware-rfkill workaround, udev/NetworkManager configuration, and
+integration patches) are original additions made for this port and are
+licensed under GPL-2.0-or-later, except:
 
 - `extras/kernel/rtw89-ignore-hw-rfkill.patch` modifies upstream rtw89 code
   whose header is `GPL-2.0 OR BSD-3-Clause`; this patch is provided under the
   same dual license.
-- `extras/firmware/rtw89/*.bin` are Realtek firmware files from the Linux
-  firmware project and are **not** covered by the repository's GPL license.
-  They are redistributed under the Realtek license in
-  `LICENSES/LICENCE.rtlwifi-firmware.txt`; see the README in that directory for
-  upstream paths and checksums.
+- `extras/firmware/rtw89/*.bin` and `extras/firmware/rtl_bt/*.bin` are Realtek
+  firmware files from the Linux firmware project and are **not** covered by the
+  repository's GPL license. They are redistributed under the Realtek license in
+  `LICENSES/LICENCE.rtlwifi-firmware.txt`; see the READMEs in those directories
+  for upstream paths, selected versions and checksums.
 
 Documentation (README and markdown files) is licensed under CC-BY-4.0 unless
 otherwise noted.

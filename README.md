@@ -2,9 +2,9 @@
 
 Linux 6.12 board-support port for **TaishanPi 4M / TSPI-4M (RK3588)**, based on the **ATK DLRK3572 Linux 6.12 SDK**.
 
-> **English summary:** Board-support port for TaishanPi 4M (RK3588) on the ATK DLRK3572 Linux 6.12 SDK. Kernel 6.12.81, Buildroot 2026.02.3 and Ubuntu 24.04 server images have been built; the Ubuntu image has been flashed and booted on the board. RTL8852CE WiFi connectivity/Internet access, a 1 TB NTFS NVMe drive (read/write after clearing the dirty flag with `ntfsfix`), dual-GbE port-to-port loopback throughput (about 941 Mbit/s in each direction) and a USB 3.0 SuperSpeed SSD (about 425 MB/s sequential read) have been validated. This repository now contains the board-level configuration and port extras; LCKFB scripts and the Buildroot rootfs overlay are intentionally not redistributed. Remaining peripheral bring-up is still in progress.
+> **English summary:** Board-support port for TaishanPi 4M (RK3588) on the ATK DLRK3572 Linux 6.12 SDK. Kernel 6.12.81, Buildroot 2026.02.3 and Ubuntu 24.04 server images have been built; the Ubuntu image has been flashed and booted on the board. RTL8852CE WiFi connectivity/Internet access (boot-time SER resolved by using the 2026-10-19 fw-2), Bluetooth (RTL8852CU) firmware loading, a 1 TB NTFS NVMe drive (read/write after clearing the dirty flag with `ntfsfix`), dual-GbE port-to-port loopback throughput (about 941 Mbit/s in each direction) and a USB 3.0 SuperSpeed SSD (about 425 MB/s sequential read) have been validated. This repository now contains the board-level configuration and port extras; LCKFB scripts and the Buildroot rootfs overlay are intentionally not redistributed. Remaining peripheral bring-up is still in progress.
 
-> **当前仓库状态：** 本仓库包含 TSPI-4M 的板级配置、移植补丁和 RTL8852CE 相关 extras。根据 LCKFB 的许可范围，**LCKFB 的 Ubuntu/构建脚本、SDK 工具、Buildroot rootfs overlay 等非板级脚本文件不包含在本仓库中**，需从 LCKFB 泰山派 6.1 SDK 获取。ATK/Rockchip 的完整 SDK 也不包含在仓库中。
+> **当前仓库状态：** 本仓库包含 TSPI-4M 的板级配置、移植补丁和 RTL8852CE/RTL8852CU 相关 extras。根据 LCKFB 的许可范围，**LCKFB 的 Ubuntu/构建脚本、SDK 工具、Buildroot rootfs overlay 等非板级脚本文件不包含在本仓库中**，需从 LCKFB 泰山派 6.1 SDK 获取。ATK/Rockchip 的完整 SDK 也不包含在仓库中。
 
 ## 1. 项目简介
 
@@ -16,6 +16,7 @@ Linux 6.12 board-support port for **TaishanPi 4M / TSPI-4M (RK3588)**, based on 
 - Buildroot：**2026.02.3**
 - Ubuntu：**24.04 LTS**（server）
 - 无线：M.2 E-Key **RTL8852CE**（PCIe WiFi 6E）
+- 蓝牙：同模块的 **RTL8852CU**（USB，Realtek）
 - NVMe：M.2 M-Key，当前验证盘为 Micron 1 TB NVMe
 
 ## 2. SDK 来源与版本
@@ -55,12 +56,16 @@ extras/network/rtw89.conf
 extras/firmware/rtw89/rtw8852c_fw-1.bin
 extras/firmware/rtw89/rtw8852c_fw-2.bin
 extras/firmware/rtw89/rtw8852c_fw.bin
+extras/firmware/rtl_bt/rtl8852cu_fw.bin
+extras/firmware/rtl_bt/rtl8852cu_fw_v2.bin
+extras/firmware/rtl_bt/rtl8852cu_config.bin
+extras/firmware/rtl_bt/rtl8761bu_config.bin
 LICENSE, NOTICE, LICENSES/, .gitattributes, .gitignore
 ```
 
 - **板级配置**：泰山派 4M DTS、内核 defconfig、Buildroot 板级配置和设备板级 defconfig。
 - **集成补丁**：内核 DTS Makefile 的 `tspi-4m.dtb` 构建入口，以及 RTL8852CE 的板级 workaround。
-- **extras**：RTL8852CE 固件、udev `.link`、NetworkManager 和 modprobe 配置。详细说明见 [extras/README.md](extras/README.md)。
+- **extras**：RTL8852CE/RTL8852CU 固件、udev `.link`、NetworkManager 和 modprobe 配置。详细说明见 [extras/README.md](extras/README.md)。
 - **许可证文件**：见 [LICENSE](LICENSE)、[NOTICE](NOTICE) 和 [LICENSES/](LICENSES/)。
 
 ### 3.2 明确不包含（按 LCKFB 的许可范围）
@@ -70,7 +75,7 @@ LICENSE, NOTICE, LICENSES/, .gitattributes, .gitignore
   - `build.sh`、设备构建脚本、SDK 中的其他工具脚本
   - `buildroot/board/rockchip/rk3588/tspi-4m/` 下的 rootfs overlay，包括 `cam-preview`、`weston-player`、`S46ec20`、`ppp/peers/ec20`、`ppp/ip-up`
   - LCKFB 的其他工具、文档、预编译二进制、镜像和厂商固件
-- ATK/Rockchip 的完整 SDK、RTL8852CE 以外的固件、测试密钥和预编译工具。
+- ATK/Rockchip 的完整 SDK、除 `extras/firmware/` 中列出的 Realtek WiFi/Bluetooth 固件之外的厂商固件、测试密钥和预编译工具。
 - 上述 Buildroot overlay 只用于 Buildroot 镜像的摄像头预览、Weston 播放和 EC20 4G 功能；它会替换部分用户态行为，不属于内核/板级启动配置。仓库中的 `buildroot/configs/tspi_4m_defconfig` 仍包含 `BR2_ROOTFS_OVERLAY+="board/rockchip/rk3588/tspi-4m"`，使用该配置构建 Buildroot 时需从 LCKFB 6.1 SDK 补齐该目录，或者自行移除这一行。
 
 > LCKFB 已确认可以公开板级配置；脚本等文件不在该许可范围内，因此这里只说明它们的来源，不复制其内容。
@@ -84,7 +89,7 @@ LICENSE, NOTICE, LICENSES/, .gitattributes, .gitignore
 | 内核 6.12.81 + `tspi-4m` DTS | ✅ 已适配并编译通过；已上板运行 |
 | 内核板级 defconfig（`tspi_4m_defconfig`） | ✅ 已移植并验证（GT9XX、GC8613、CAN/CANFD、PPP、QMI_WWAN、PWM fan、LED trigger、netfilter、Mali 等）；已加入 RTW89/8852CE；已移除 Broadcom `bcmdhd` 板级选择 |
 | kernel-modules / linux-headers | ✅ 已生成（模块目录 `6.12.81`，arm64 headers deb）；已额外生成 rtw89 模块 |
-| U-Boot 2025.04 | ⚠️ 通用 `rk3588_defconfig` 编译通过，并能启动 Ubuntu；泰山派专属 U-Boot defconfig/DTS 尚未移植，U-Boot 阶段日志未抓取 |
+| U-Boot 2025.04 | ⚠️ 通用 `rk3588_defconfig` 编译通过，并能启动 Ubuntu；U-Boot SPL/U-Boot 启动日志已抓到；泰山派专属 U-Boot defconfig/DTS 尚未移植/烧写 |
 | Buildroot rootfs | ✅ `tspi_4m_defconfig` + LCKFB 板级 overlay 构建成功（rootfs 约 1.3G）；overlay 不随本仓库发布 |
 | recovery | ✅ 使用 6.12 `rockchip/ota/recovery.config`（updateEngine）构建成功（recovery.img 约 57M） |
 | Buildroot firmware / update.img | ✅ 打包成功（update.img 约 1.5G）；未上板验证 |
@@ -97,7 +102,7 @@ LICENSE, NOTICE, LICENSES/, .gitattributes, .gitignore
 - Ubuntu 24.04 server（默认）：rootfs 2.7G，update.img 2.9G
 - Buildroot：rootfs 1.3G，update.img 1.5G
 
-> **注意：** 当前已构建的两份 `update.img` 是在 WiFi/NVMe/内核配置调整之前打包的，不包含最新的 RTL8852CE 驱动、固件、网络配置和 `bcmdhd` 清理。当前运行中的 Ubuntu 系统已手工更新相应模块和配置；如需可烧录镜像，需要重新构建 rootfs 和 update.img。
+> **注意：** 当前已构建的两份 `update.img` 是在 WiFi/蓝牙/NVMe/内核配置调整之前打包的，不包含最新的 RTL8852CE 驱动、回退后的 fw-2、RTL8852CU 蓝牙固件、网络配置和 `bcmdhd` 清理。当前运行中的 Ubuntu 系统已手工更新相应模块和配置；如需可烧录镜像，需要重新构建 rootfs 和 update.img。
 
 镜像没有提交到本仓库。
 
@@ -112,10 +117,15 @@ LICENSE, NOTICE, LICENSES/, .gitattributes, .gitignore
 - **WiFi（RTL8852CE）**：
   - PCI 设备 `0002:21:00.0`，Realtek RTL8852CE，PCIe Gen2 x1，链路正常
   - 驱动 `rtw89_8852ce` 已加载；固件 `rtw8852c_fw-1.bin` 加载成功（版本 `0.27.122.0`）
+  - 最新 `rtw8852c_fw-2.bin` 在启动时会触发 SER `0xffffff92`；回退到 linux-firmware 2026-10-19 的 fw-2 后，重启 1 分钟后 `SER catches error` 和 `Polling FW err status fail` 计数均为 0，WiFi 正常连接
   - `rfkill` 已无 hardware block；已成功关联 WPA2 热点，DHCP、DNS 和外网 HTTPS 访问正常
   - 主接口固定为 `wlan0`，重启后自动连接验证通过
   - P2P 接口 `p2p0` 设为 unmanaged 且保持 down，不再抢占主接口
   - 当前热点链路为 2.4GHz / 20MHz / HE 2x2，PHY 速率约 RX 258 Mbit/s、TX 219 Mbit/s；本地 iperf3（PC 侧 WSL 客户端，板子作服务端）实测单流 PC→板约 66.5 Mbit/s、板→PC 约 80.8 Mbit/s，4 流聚合约 71.6 / 84.9 Mbit/s。当前限速主要在 2.4GHz 热点侧，PC 热点支持 5GHz 时可改 5GHz 复测
+- **Bluetooth（RTL8852CU）**：
+  - 安装 `rtl8852cu_fw_v2.bin`、`rtl8852cu_fw.bin` 和 `rtl8852cu_config.bin`（上游是指向 `rtl8761bu_config.bin` 的 symlink）到 `/lib/firmware/rtl_bt/` 后，`btusb` 固件加载成功
+  - `hci0` 为 `UP RUNNING`，HCI 5.3，固件版本 `0x040d7225`，BD_ADDR `AC:F2:3C:65:0C:08`；`bluetooth.service` 为 active
+  - 重启后固件自动加载，验证通过
 - **双千兆以太网**：
   - `end0`、`end1` 分别使用 RK3588 GMAC + RTL8211F PHY，当前协商为 1Gbps/Full；一根网线直连两口时两个口同时 link up
   - 测速时临时把两口分别放入两个 network namespace，避免同主机上的两个 IP 走本机 local 路由，使流量真正经过网线；iperf3 两个方向均约 941 Mbit/s（sender 942 Mbit/s），0 重传，接口错误/丢包计数器为 0
@@ -133,7 +143,7 @@ LICENSE, NOTICE, LICENSES/, .gitattributes, .gitignore
   - 换到 USB 2.0 口（Bus 007 的 7-1.3，480M，回退到 usb-storage 而非 UAS）复测（2G 文件）：顺序写约 30.3 MiB/s（31.8 MB/s），顺序读约 33.1 MiB/s（34.8 MB/s），符合 USB 2.0 High-Speed 的正常水平
   - 再换到同一 USB 2.0 Hub 的另一个口（7-1.4，480M/usb-storage）复测：顺序写约 31.7 MiB/s（33.2 MB/s），顺序读约 33.2 MiB/s（34.9 MB/s），与第一个 USB 2.0 口基本一致
   - 测试文件已删除，U 盘已卸载，恢复为测试前状态
-- **串口**：当前未接 USB-TTL，因此没有抓到 U-Boot/内核早期串口日志
+- **串口**：已通过 CH340 USB-TTL 在 1500000 8N1 抓到 U-Boot SPL/U-Boot、Linux 6.12.81 内核、systemd 到登录提示的完整启动日志；日志未提交到仓库
 - **原有 Android**：上板前板子运行 Android 14 userdebug；在烧录 Linux 前已在开发机备份 GPT、`boot`、`recovery`、`super`、`dtbo`、`vbmeta`、`uboot`、`trust`、`security`、`metadata` 等分区（`userdata` 未做完整 raw 备份）。备份不在本仓库中
 
 尚未完整验证的外设：HDMI/DP/MIPI 显示、触摸、音频、MIPI 摄像头、CAN、风扇、NPU/GPU/VPU 的功能性测试；双网口外接交换机/路由器的 DHCP 和网络连通性也待验证。摄像头相关的 `rkcif` 日志中有 sensor 未连接的告警（当前未接摄像头）。
@@ -143,12 +153,12 @@ LICENSE, NOTICE, LICENSES/, .gitattributes, .gitignore
 | 项目 | 状态 |
 |---|---|
 | 硬件上板验证 | ⏳ 已开始：Ubuntu 启动、ADB、WiFi 实际上网、NVMe 读写、双网口回环已通过；显示/触摸/摄像头/CAN/风扇/音频、双网口外接交换机/路由器仍待验证 |
-| U-Boot 泰山派专属配置 | ⚠️ 未移植；通用配置已能启动 Ubuntu；串口日志未抓取 |
+| U-Boot 泰山派专属配置 | ⚠️ 未移植/未烧写；通用配置能启动 Ubuntu；已抓到 U-Boot SPL/U-Boot 启动日志 |
 | LCKFB 脚本 / Buildroot overlay | ⛔ 按 LCKFB 许可边界不随本仓库发布；需从 LCKFB 6.1 SDK 获取 |
 | Ubuntu 桌面（gnome） | ⏳ 构建脚本/defconfig 已准备，尚未整编 |
 | Debian | ⏳ 板级 defconfig 已准备，尚未整编 |
 | Android | ❌ 不在本仓库当前范围；需要 RK3588 的 Android SDK（公开资料指向 Android 16 SSI + Android 14 SDK/GRF，或厂商 Android 16 SDK）；ATK RK3572 Android 16 归档不含 `rk/device/rockchip/rk3588` 项目 |
-| 镜像重新打包 | ⏳ 最新 rtw89 驱动/固件/网络配置和 `bcmdhd` 清理尚未打包进已有 `update.img` |
+| 镜像重新打包 | ⏳ 最新 rtw89 驱动、回退后的 fw-2、蓝牙固件、网络配置和 `bcmdhd` 清理尚未打包进已有 `update.img` |
 
 **完成度口径：** 按“Linux 6.12 内核 + Buildroot/Ubuntu 系统镜像”的编译打包链路计算已完成；硬件 bring-up 已开始但尚未完成，不能把“编译成功”或“能启动”当成所有外设已适配。
 
@@ -161,10 +171,10 @@ LICENSE, NOTICE, LICENSES/, .gitattributes, .gitignore
 - 默认账号（开发用）：Ubuntu `lckfb/lckfb`、`root/root`；首次交互登录强制改密。串口自动登录会绕过密码校验。镜像使用测试密钥、未做量产签名，**不要直接用于量产**。
 - **RTL8852CE WiFi**：
   - 板级内核配置启用 `CONFIG_RTW89=m`、`CONFIG_RTW89_8852CE=m`；需要生成 `rtw89_core`、`rtw89_pci`、`rtw89_8852c`、`rtw89_8852ce` 模块。
-  - 固件使用较新的上游 `rtw89/rtw8852c_fw-1.bin`、`rtw8852c_fw-2.bin`、`rtw8852c_fw.bin`；Ubuntu 自带的 2024 版固件会出现 `parse fw header fail`。
+  - 固件使用 `rtw89/rtw8852c_fw-1.bin`、`rtw8852c_fw.bin` 和 **linux-firmware 2026-10-19 的 `rtw8852c_fw-2.bin`**；最新版 fw-2 在启动时会触发 SER `0xffffff92`，回退后 SER 计数为 0。Ubuntu 自带的 2024 版固件会出现 `parse fw header fail`。
   - 主线的 `rtw89` 驱动在当前板子上读到 hardware RFKILL blocked；而板级 DTS 的 `wireless-wlan` 节点只有 `wifi_chip_type`，没有 WiFi 电源/复位/射频 GPIO。当前采用 **板级 workaround**：应用 `extras/kernel/rtw89-ignore-hw-rfkill.patch`，并通过 `/etc/modprobe.d/rtw89.conf` 设置 `ignore_hw_rfkill=1`。这不是上游标准修复，后续应根据原理图确认 W_DISABLE/射频控制 GPIO，再改成正确的 DTS/GPIO 方案。
   - 板级配置中已移除 `CONFIG_BCMDHD_PCIE=y` 并显式 `# CONFIG_BCMDHD is not set`，后续内核构建不再选择 Broadcom `bcmdhd`。当前板子上运行的内核镜像仍是此前构建的版本；重新构建并更新内核/镜像后该清理才会完全生效。
-  - 蓝牙侧 `hci0` 已识别，但缺少 `rtl_bt/rtl8852cu_fw*.bin`，蓝牙尚未工作（本次只处理 WiFi）。
+  - 蓝牙侧（RTL8852CU）已安装 `rtl8852cu_fw_v2.bin`、`rtl8852cu_fw.bin`、`rtl8852cu_config.bin`；`hci0` 固件加载成功，状态 `UP RUNNING`，HCI 5.3，`bluetooth.service` active；重启后自动生效。
 - **WiFi 接口命名与 NetworkManager**：
   - 系统会同时出现物理接口和 P2P 接口（`p2p0`），二者在 udev 可预测命名下可能竞争 `wlP2p33s0`（`wl` + PCI domain 2 + bus 33 + slot 0）名称，导致 NetworkManager 误用 P2P 接口。`extras/network/` 中的 `.link` 文件固定物理接口为 `wlan0`、P2P 接口为 `p2p0`。
   - NetworkManager 1.46 不支持 `wifi.p2p-disabled` 配置项；`extras/network/99-disable-wifi-p2p.conf` 使用 `[keyfile] unmanaged-devices=interface-name:p2p0`，让主接口 `wlan0` 正常连接。
@@ -176,7 +186,7 @@ LICENSE, NOTICE, LICENSES/, .gitattributes, .gitignore
   - 没有 `hiberfil.sys`，存在约 45G 的 `pagefile.sys`。
   - 在板子上安装 `ntfs-3g` 后执行 `ntfsfix -d /dev/nvme0n1p2`，再用 `mount -t ntfs3 -o rw /dev/nvme0n1p2 /mnt/nvme` 挂载成功；写入、读取、删除测试文件均通过，全程未使用 `force`。
   - `ntfsfix` 只清 dirty 标志，不等同于完整 `chkdsk`；如果 Windows 侧存在真实文件系统损坏，仍建议在 Windows 上检查。当前 `/mnt/nvme` 是手工挂载，重启后不会自动挂载。
-- 当前没有抓到 U-Boot/内核早期串口日志；若要做底层调试，需要接 USB-TTL 到 debug UART（1500000 8N1）。
+- 已通过 CH340 USB-TTL 抓到 U-Boot SPL/U-Boot、内核和 systemd 登录阶段的串口启动日志（1500000 8N1）；本次日志保存在 `boot-serial.log`，未提交到仓库。
 
 ## 6. 使用说明
 
@@ -257,9 +267,9 @@ nmcli device wifi list
 
 ## 7. Roadmap
 
-1. 完成硬件 bring-up：显示/触摸/摄像头/音频/CAN/风扇、双网口外接交换机/路由器，以及带串口的 U-Boot/内核日志；NVMe 读写和双网口回环已完成。
-2. 评估是否移植泰山派专属 U-Boot 配置。
-3. 用最新的 RTL8852CE 支持、固件、NetworkManager 配置和 `bcmdhd` 清理重新构建 Ubuntu/Buildroot 镜像，并重新烧录验证。
+1. 完成硬件 bring-up：显示/触摸/摄像头/音频/CAN/风扇、双网口外接交换机/路由器；NVMe 读写、双网口回环和 U-Boot/内核串口日志已完成。
+2. 评估是否移植/烧写泰山派专属 U-Boot 配置（最小 TSPI-4M U-Boot DTS/defconfig 已在开发树构建验证）。
+3. 用 RTL8852CE 驱动、已验证的 fw-2、蓝牙固件、NetworkManager 配置和 `bcmdhd` 清理重新构建 Ubuntu/Buildroot 镜像，并重新烧录验证。
 4. 补充 Ubuntu gnome 与 Debian 构建验证。
 5. 评估 Android 侧板级配置（需 RK3588 Android SDK 或 Android 16 SSI + Android 14 SDK）。
 6. 评估后续是否能在获得 LCKFB 进一步许可后发布 LCKFB 的 Ubuntu 构建脚本和 Buildroot overlay。
@@ -271,7 +281,7 @@ nmcli device wifi list
 - **泰山派 4M DTS** 保留原有的 `SPDX-License-Identifier: (GPL-2.0+ OR MIT)` 和 Rockchip/LCKFB 版权声明。
 - **LCKFB 板级配置文件**（内核 defconfig、Buildroot 配置、设备 defconfig）来自 LCKFB 泰山派 6.1 SDK；LCKFB 已确认可以公开板级配置，仓库保留其原有版权声明。LCKFB 的脚本和其他非板级文件没有包含，详见 [NOTICE](NOTICE)。
 - **`extras/kernel/rtw89-ignore-hw-rfkill.patch`** 修改的是文件头为 `GPL-2.0 OR BSD-3-Clause` 的 rtw89 驱动，补丁按同样的双许可提供。
-- **RTL8852CE 固件**（`extras/firmware/rtw89/`）来自 Linux firmware 上游的 Realtek 固件，不按本项目的 GPL 许可发布；使用和再分发遵循 [LICENSES/LICENCE.rtlwifi-firmware.txt](LICENSES/LICENCE.rtlwifi-firmware.txt)。本仓库不主张这些固件的版权。
+- **RTL8852CE/RTL8852CU 固件**（`extras/firmware/rtw89/` 和 `extras/firmware/rtl_bt/`）来自 Linux firmware 上游的 Realtek 固件，不按本项目的 GPL 许可发布；使用和再分发遵循 [LICENSES/LICENCE.rtlwifi-firmware.txt](LICENSES/LICENCE.rtlwifi-firmware.txt)。本仓库不主张这些固件的版权。
 - **文档**（README 和 Markdown 文件）按 **CC-BY-4.0** 许可；许可证文本见 [LICENSES/CC-BY-4.0.txt](LICENSES/CC-BY-4.0.txt)。
 - ATK/Rockchip 的 SDK、工具、`rkbin`、libmali（ARM EULA）、rknpu2/rknn 等第三方组件不随本仓库发布，使用与再分发请遵守各自许可。ATK SDK 的 `docs/LICENSE` 是 Rockchip Copyright Statement，不是开源许可证。
 - 使用测试密钥、默认开发凭据的镜像仅用于开发调试，不应作为量产固件分发。
