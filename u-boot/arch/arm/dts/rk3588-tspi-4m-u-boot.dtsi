@@ -14,22 +14,6 @@
 		u-boot,spl-boot-order = &sdmmc, "same-as-spl", &sdhci;
 	};
 
-	adc-keys {
-		compatible = "adc-keys";
-		io-channels = <&saradc 1>;
-		io-channel-names = "buttons";
-		keyup-threshold-microvolt = <1800000>;
-		bootph-all;
-		status = "okay";
-
-		volumeup-key {
-			bootph-all;
-			linux,code = <KEY_VOLUMEUP>;
-			label = "volume up";
-			press-threshold-microvolt = <1750>;
-		};
-	};
-
 	bootstd {
 		compatible = "u-boot,boot-std";
 		bootph-all;
@@ -112,6 +96,243 @@
 &rng {
 	bootph-all;
 	status = "okay";
+};
+
+&sdhci {
+	bootph-all;
+};
+
+&sdmmc {
+	bootph-all;
+};
+
+/* TSPI-4M board hardware used by U-Boot proper */
+&vcc12v_dcin {
+	bootph-all;
+};
+
+&vcc5v0_sys {
+	bootph-all;
+};
+
+&vcc5v0_usbdcin {
+	bootph-all;
+};
+
+&vcc5v0_usb {
+	bootph-all;
+};
+
+&vcc_1v1_nldo_s3 {
+	bootph-all;
+};
+
+&vcc5v0_host {
+	bootph-all;
+};
+
+&vcc_3v3_sd_s0 {
+	bootph-all;
+};
+
+&i2c0 {
+	bootph-all;
+};
+
+&i2c1 {
+	bootph-all;
+};
+
+&spi2 {
+	bootph-all;
+};
+
+&rk806single {
+	bootph-all;
+};
+
+&vdd_gpu_s0 {
+	bootph-all;
+};
+
+&vdd_cpu_lit_s0 {
+	bootph-all;
+};
+
+&vdd_log_s0 {
+	bootph-all;
+};
+
+&vdd_vdenc_s0 {
+	bootph-all;
+};
+
+&vdd_ddr_s0 {
+	bootph-all;
+};
+
+&vdd2_ddr_s3 {
+	bootph-all;
+};
+
+&vcc_2v0_pldo_s3 {
+	bootph-all;
+};
+
+&vcc_3v3_s3 {
+	bootph-all;
+};
+
+&vddq_ddr_s0 {
+	bootph-all;
+};
+
+&vcc_1v8_s3 {
+	bootph-all;
+};
+
+&avcc_1v8_s0 {
+	bootph-all;
+};
+
+&vcc_1v8_s0 {
+	bootph-all;
+};
+
+&avdd_1v2_s0 {
+	bootph-all;
+};
+
+&vcc_3v3_s0 {
+	bootph-all;
+};
+
+&vccio_sd_s0 {
+	bootph-all;
+};
+
+&pldo6_s3 {
+	bootph-all;
+};
+
+&vdd_0v75_s3 {
+	bootph-all;
+};
+
+&vdd_ddr_pll_s0 {
+	bootph-all;
+};
+
+&avdd_0v75_s0 {
+	bootph-all;
+};
+
+&vdd_0v85_s0 {
+	bootph-all;
+};
+
+&vdd_0v75_s0 {
+	bootph-all;
+};
+
+&vdd_cpu_big0_s0 {
+	bootph-all;
+};
+
+&vdd_cpu_big1_s0 {
+	bootph-all;
+};
+
+&vdd_npu_s0 {
+	bootph-all;
+};
+
+&hym8563 {
+	bootph-all;
+};
+
+&gmac0 {
+	bootph-all;
+};
+
+&gmac1 {
+	bootph-all;
+};
+
+&mdio0 {
+	bootph-all;
+};
+
+&mdio1 {
+	bootph-all;
+};
+
+&rgmii_phy0 {
+	bootph-all;
+};
+
+&rgmii_phy1 {
+	bootph-all;
+};
+
+&gmac0_rst {
+	bootph-all;
+};
+
+&gmac1_rst {
+	bootph-all;
+};
+
+&hym8563_int {
+	bootph-all;
+};
+
+&u2phy0 {
+	bootph-all;
+};
+
+&u2phy0_otg {
+	bootph-all;
+};
+
+&u2phy1_otg {
+	bootph-all;
+};
+
+&u2phy2 {
+	bootph-all;
+};
+
+&u2phy2_host {
+	bootph-all;
+};
+
+&u2phy3_host {
+	bootph-all;
+};
+
+&usbhost3_0 {
+	bootph-all;
+};
+
+&usbhost_dwc3_0 {
+	bootph-all;
+};
+
+&combphy2_psu {
+	bootph-all;
+};
+
+&usbdrd_dwc3_0 {
+	bootph-all;
+};
+
+&usbdp_phy0 {
+	bootph-all;
+};
+
+&uart2 {
+	bootph-all;
 };
 
 
