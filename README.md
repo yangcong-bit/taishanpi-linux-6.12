@@ -1,5 +1,7 @@
 # TaishanPi Linux 6.12 Board Support (1M / 3M / 4M)
 
+[简体中文](README.zh-CN.md)
+
 Board-support overlays for the LCKFB TaishanPi 1M (RK3566), 3M (RK3576) and
 4M (RK3588) boards on the Rockchip Linux 6.12 BSP. This repository is not an
 official LCKFB, ATK or Rockchip release and does not include the complete SDK.
@@ -30,13 +32,16 @@ board README for details and current limitations.
 
 ## Validation status
 
-- **1M**: kernel DTS and U-Boot board configuration compile; the 6.12 port has
-  not been flashed or boot-validated on hardware.
+- **1M**: kernel, U-Boot, Ubuntu and recovery images have been built; the 6.12
+  port has not been flashed or boot-validated on hardware.
 - **3M**: the kernel, U-Boot, Linux headers, Ubuntu and firmware targets build;
   U-Boot currently uses the base SDK's generic RK3576 configuration. Hardware
   validation is pending.
 - **4M**: Ubuntu and Buildroot images have been built; the Ubuntu image has been
   flashed and booted. Peripheral bring-up is still in progress.
+
+Detailed per-devicetree board-configuration and device-test-progress tables are
+in [README.zh-CN.md](README.zh-CN.md).
 
 ## License and vendor content
 
