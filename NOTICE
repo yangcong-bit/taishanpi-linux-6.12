@@ -1,10 +1,10 @@
 # Third-Party Notices and Provenance
 
 This repository contains board-support overlays for the LCKFB TaishanPi 1M
-(RK3566), 3M (RK3576) and 4M (RK3588), intended to be applied to the Rockchip
-Linux 6.12 BSP. The 4M support was originally developed against the ATK
-DLRK3572 Linux 6.12 SDK. This repository is not an official LCKFB, ATK or
-Rockchip release.
+(RK3566), 3M (RK3576) and 4M (RK3588), intended to be applied to the ATK
+DLRK3572 Linux 6.12 SDK, which is based on the Rockchip Linux 6.12 BSP. The
+4M support was originally developed against this SDK. This repository is not an
+official LCKFB, ATK or Rockchip release.
 
 ## Board files
 

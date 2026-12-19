@@ -2,7 +2,7 @@
 
 本目录包含 LCKFB 泰山派 3M（RK3576）的 Linux 6.12 板级支持，目标 rootfs 为
 Ubuntu 24.04 Noble server。板级输入来自 LCKFB 泰山派 3M Linux 6.1 DTS/defconfig
-包，内核基线为 Linux 6.12.81 多芯片 SDK。
+包，基础 SDK 为 ATK DLRK3572 Linux 6.12 SDK（Rockchip Linux 6.12.81 BSP）。
 
 ## 板卡与目标
 
@@ -35,7 +35,7 @@ Ubuntu 24.04 Noble server。板级输入来自 LCKFB 泰山派 3M Linux 6.1 DTS/
 
 ## 构建
 
-在 Rockchip Linux 6.12 SDK 上应用本目录的板级文件；本地 cache-only 工作区可使用：
+在 ATK DLRK3572 Linux 6.12 SDK 上应用本目录的板级文件；本地 cache-only 工作区可使用：
 
 ```bash
 rk-board config rk3576-3m

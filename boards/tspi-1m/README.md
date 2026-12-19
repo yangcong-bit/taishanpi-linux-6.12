@@ -2,7 +2,7 @@
 
 This directory is the official 1M board-support port for LCKFB TaishanPi 1M V10
 (RK3566), based on the original Linux 6.1.141 board DTS package and ported to
-the Rockchip Linux 6.12.81 multi-chip SDK.
+the ATK DLRK3572 Linux 6.12 SDK (Rockchip Linux 6.12.81 BSP).
 
 ## Board identity
 
@@ -35,8 +35,8 @@ rk-board config rk3566-1m
 rk-board build rk3566-1m
 ```
 
-The build uses the clean 6.12 base SDK plus this board overlay; it does not use
-the retired full 100GiB worktree images.
+The build uses the clean ATK DLRK3572 Linux 6.12 SDK plus this board overlay; it
+does not use the retired full 100GiB worktree images.
 
 ## Validation status
 

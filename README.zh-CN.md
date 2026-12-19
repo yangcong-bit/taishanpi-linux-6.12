@@ -8,6 +8,16 @@ Rockchip Linux 6.12 BSP 上的板级配置和设备树支持。本仓库不是 L
 
 > 本仓库只收录泰山派 1M、3M、4M 三块板卡；RK3566 NAS 是另行维护的板卡，不在本仓库中。
 
+## SDK 来源
+
+本仓库各板级移植使用的基座 SDK 为 **ATK DLRK3572 Linux 6.12 SDK**
+（`atk_dlrk3572_linux6.12_sdk_release_v1.0.0.tar.gz`），其内核基线为
+Rockchip Linux 6.12 BSP。SDK 本身未随本仓库发布。
+
+SDK 名称中的 “RK3572” 是 ATK 的包命名；本仓库目标 SoC 为 RK3566、RK3576、
+RK3588，各板使用该 SDK 内 Rockchip Linux 6.12 BSP 的对应 SoC 支持，并叠加
+各自板级配置。
+
 ## 支持的板卡
 
 | 板卡 | SoC | 板级支持 | 内核 DTS | U-Boot 板级目标 | Rootfs |
@@ -65,7 +75,8 @@ NOTICE           第三方声明、来源和排除内容
 LICENSES/        第三方许可证文本
 ```
 
-各板目录只包含板级文件，需要配合 Rockchip Linux 6.12 基础 SDK 使用。完整的
+各板目录只包含板级文件，需要配合 ATK DLRK3572 Linux 6.12 SDK（Rockchip Linux
+6.12 BSP）使用。完整的
 SDK、内核/U-Boot/Buildroot 源码树、工具链、预构建镜像和大多数厂商固件不包含
 在本仓库中。详细构建方式、已知问题和限制见各板 README。
 

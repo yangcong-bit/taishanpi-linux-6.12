@@ -6,6 +6,15 @@ Board-support overlays for the LCKFB TaishanPi 1M (RK3566), 3M (RK3576) and
 4M (RK3588) boards on the Rockchip Linux 6.12 BSP. This repository is not an
 official LCKFB, ATK or Rockchip release and does not include the complete SDK.
 
+## Base SDK
+
+The board ports in this repository target the ATK DLRK3572 Linux 6.12 SDK
+(`atk_dlrk3572_linux6.12_sdk_release_v1.0.0.tar.gz`), which is based on the
+Rockchip Linux 6.12 BSP. The SDK itself is not included in this repository.
+The "RK3572" in the package name is ATK's SDK naming; the ports target the
+RK3566, RK3576 and RK3588 SoCs using the BSP support in that SDK plus each
+board's configuration.
+
 ## Boards
 
 | Board | SoC | Board support | Kernel DTS | U-Boot board target | Rootfs |
@@ -25,8 +34,8 @@ NOTICE           Third-party notices, provenance and excluded content
 LICENSES/        Third-party license texts
 ```
 
-Each board directory contains board-level files for use with the Rockchip Linux
-6.12 base SDK. The base SDK, full kernel/U-Boot/Buildroot source trees,
+Each board directory contains board-level files for use with the ATK DLRK3572
+Linux 6.12 SDK. The SDK, full kernel/U-Boot/Buildroot source trees,
 toolchains, prebuilt images and most vendor firmware are not included. See each
 board README for details and current limitations.
 

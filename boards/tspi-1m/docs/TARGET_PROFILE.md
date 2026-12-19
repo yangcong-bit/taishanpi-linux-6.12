@@ -5,7 +5,7 @@
 ## 目标
 
 把原版泰山派 1M V10（RK3566）的 Linux 6.1.141 板级配置和设备树，移植为
-Rockchip Linux 6.12.81 SDK 的正式 1M 板级支持，并保留为 1M/3M/4M 开源仓库中的
+ATK DLRK3572 Linux 6.12 SDK 的正式 1M 板级支持，并保留为 1M/3M/4M 开源仓库中的
 `1M` 板卡。
 
 ## 旧端证据
@@ -31,7 +31,7 @@ Rockchip Linux 6.12.81 SDK 的正式 1M 板级支持，并保留为 1M/3M/4M 开
 
 ## 目标端
 
-- 目标 SDK：Rockchip Linux 6.12.81 多芯片 BSP
+- 目标 SDK：ATK DLRK3572 Linux 6.12 SDK（Rockchip Linux 6.12.81 BSP）
 - 目标内核：Linux 6.12.81
 - 目标 SDK 快照：固定版本的本地 SDK 基线；本仓库不包含 SDK 文件
 - 目标 SoC：RK3566
