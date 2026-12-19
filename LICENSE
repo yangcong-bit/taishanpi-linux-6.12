@@ -3,11 +3,11 @@ SPDX-License-Identifier: GPL-2.0-or-later
 Copyright (c) 2026 yangcong-bit
 
 Except where otherwise noted, original contributions in this repository
-(for example the integration patches and files under extras/) are licensed
+(for example the integration patches and files under boards/tspi-4m/extras/) are licensed
 under the GNU General Public License, version 2 or (at your option) any
 later version. Third-party board-support files retain their original
 copyright and license notices; see NOTICE and the file headers. The
-firmware under extras/firmware/ is not covered by this license and is
+firmware under boards/tspi-4m/extras/firmware/ is not covered by this license and is
 distributed under the Realtek firmware license in LICENSES/.
 
 Valid-License-Identifier: GPL-2.0

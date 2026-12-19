@@ -1,0 +1,21 @@
+--- a/ubuntu/mk-rootfs.sh
++++ b/ubuntu/mk-rootfs.sh
+@@ -105,6 +105,18 @@
+ DESKTOP_TARGET="${RK_UBUNTU_TARGET:-gnome}"
+ if [ -d "overlay-${DESKTOP_TARGET}" ]; then
+ 	sudo rsync -a --keep-dirlinks --checksum --no-owner --no-group overlay-${DESKTOP_TARGET}/ $TARGET_ROOTFS_DIR/
++fi
++
++# Board-specific overlay for RK3566 NAS (RK_BUILDROOT_BASE_CFG=rk3566_nas)
++BOARD_OVERLAY="${RK_BUILDROOT_BASE_CFG:-}"
++if [ -z "$BOARD_OVERLAY" ] && [ -f ../output/.config ]; then
++    BOARD_OVERLAY=$(grep '^RK_BUILDROOT_BASE_CFG=' ../output/.config | cut -d= -f2 | tr -d '"' | head -n1)
++fi
++if [ -n "$BOARD_OVERLAY" ] && [ -d "overlay-${BOARD_OVERLAY}" ]; then
++	sudo rsync -a --keep-dirlinks --checksum --no-owner --no-group overlay-${BOARD_OVERLAY}/ $TARGET_ROOTFS_DIR/
++fi
++if [ -n "$BOARD_OVERLAY" ] && [ -x "post-build-${BOARD_OVERLAY}.sh" ]; then
++	./post-build-${BOARD_OVERLAY}.sh "$TARGET_ROOTFS_DIR"
+ fi
+ 
+ # Enforce exec bits on every overlay component the rootfs must run.

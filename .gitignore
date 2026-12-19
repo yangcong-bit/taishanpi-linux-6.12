@@ -3,3 +3,5 @@
 *.dtb
 *.o
 output/
+__pycache__/
+*.pyc

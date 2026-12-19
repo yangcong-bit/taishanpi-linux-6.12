@@ -1,0 +1,38 @@
+--- a/drivers/power/regulator/rk860x_regulator.c
++++ b/drivers/power/regulator/rk860x_regulator.c
+@@ -347,16 +347,16 @@
+ 
+ 	ret = gpio_request_by_name(dev, "vsel-gpios", 0,
+ 				   &priv->vsel_gpio, GPIOD_IS_OUT);
+-	if (ret)
+-		dev_err(dev, "vsel-gpios- not found!\n");
++	if (ret && ret != -ENOENT && ret != -ENODEV)
++		dev_err(dev, "vsel-gpios request failed: %d\n", ret);
+ 
+ 	if (dm_gpio_is_valid(&priv->vsel_gpio))
+ 		dm_gpio_set_value(&priv->vsel_gpio, !priv->sleep_vsel_id);
+ 
+ 	ret = gpio_request_by_name(dev, "en-gpios", 0,
+ 				   &priv->en_gpio, GPIOD_IS_OUT);
+-	if (ret)
+-		dev_err(dev, "en-gpios- not found!\n");
++	if (ret && ret != -ENOENT && ret != -ENODEV)
++		dev_err(dev, "en-gpios request failed: %d\n", ret);
+ 
+ 	if (dm_gpio_is_valid(&priv->en_gpio))
+ 		dm_gpio_set_value(&priv->en_gpio, 1);
+
+--- a/drivers/button/button-uclass.c
++++ b/drivers/button/button-uclass.c
+@@ -90,8 +90,9 @@
+ 
+ 	ret = button_get_by_code(code, &dev);
+ 	if (ret) {
+-		printf("%s: Failed to get button with code: %d, ret=%d\n",
+-		       __func__, code, ret);
++		if (ret != -ENODEV && ret != -ENOENT)
++			printf("%s: Failed to get button with code: %d, ret=%d\n",
++			       __func__, code, ret);
+ 		return BUTTON_OFF;
+ 	}
+ 

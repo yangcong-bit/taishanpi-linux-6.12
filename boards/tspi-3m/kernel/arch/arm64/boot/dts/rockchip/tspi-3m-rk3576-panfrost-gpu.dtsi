@@ -1,0 +1,95 @@
+/*
+ * Panfrost-compatible GPU OPP table override for TaishanPi 3M RK3576.
+ *
+ * The upstream rk3576.dtsi GPU OPP table uses Rockchip-specific properties
+ * (rockchip,supported-hw, opp-supported-hw, rockchip,pvtm-*) that the
+ * panfrost open-source driver cannot parse, causing devfreq init to fail
+ * with "no supported OPPs".
+ *
+ * This overlay replaces the OPP table with standard entries that panfrost
+ * can use for dynamic frequency scaling.
+ *
+ * Frequency range: 300 MHz - 800 MHz (RK3576M limit)
+ * Voltage values taken from the original OPP table's base opp-microvolt.
+ */
+
+&gpu_opp_table {
+	/delete-property/ nvmem-cells;
+	/delete-property/ nvmem-cell-names;
+	/delete-property/ rockchip,supported-hw;
+	/delete-property/ rockchip,pvtm-hw;
+	/delete-property/ rockchip,pvtm-voltage-sel-hw;
+	/delete-property/ rockchip,pvtm-voltage-sel;
+	/delete-property/ rockchip,pvtm-low-len-sel;
+	/delete-property/ rockchip,pvtm-pvtpll;
+	/delete-property/ rockchip,pvtpll;
+	/delete-property/ rockchip,pvtm-offset;
+	/delete-property/ rockchip,pvtm-sample-time;
+	/delete-property/ rockchip,pvtm-freq;
+	/delete-property/ rockchip,pvtm-volt;
+	/delete-property/ rockchip,pvtm-ref-temp;
+	/delete-property/ rockchip,pvtm-temp-prop;
+	/delete-property/ rockchip,pvtm-thermal-zone;
+	/delete-property/ rockchip,grf;
+	/delete-property/ volt-mem-read-margin;
+	/delete-property/ intermediate-threshold-freq;
+	/delete-property/ rockchip,opp-clocks;
+	/delete-property/ rockchip,temp-hysteresis;
+	/delete-property/ rockchip,low-temp;
+	/delete-property/ rockchip,low-temp-min-volt;
+
+	/delete-node/ opp-300000000;
+	/delete-node/ opp-400000000;
+	/delete-node/ opp-500000000;
+	/delete-node/ opp-600000000;
+	/delete-node/ opp-700000000;
+	/delete-node/ opp-s-800000000;
+	/delete-node/ opp-800000000;
+	/delete-node/ opp-900000000;
+	/delete-node/ opp-j-m-300000000;
+	/delete-node/ opp-j-m-400000000;
+	/delete-node/ opp-j-m-500000000;
+	/delete-node/ opp-j-m-600000000;
+	/delete-node/ opp-j-m-700000000;
+	/delete-node/ opp-j-m-800000000;
+
+	opp-300000000 {
+		opp-hz = /bits/ 64 <300000000>;
+		opp-microvolt = <750000>;
+	};
+	opp-400000000 {
+		opp-hz = /bits/ 64 <400000000>;
+		opp-microvolt = <750000>;
+	};
+	opp-500000000 {
+		opp-hz = /bits/ 64 <500000000>;
+		opp-microvolt = <750000>;
+	};
+	opp-600000000 {
+		opp-hz = /bits/ 64 <600000000>;
+		opp-microvolt = <750000>;
+	};
+	opp-700000000 {
+		opp-hz = /bits/ 64 <700000000>;
+		opp-microvolt = <750000>;
+	};
+	opp-800000000 {
+		opp-hz = /bits/ 64 <800000000>;
+		opp-microvolt = <850000>;
+	};
+};
+
+/* Panfrost expects lowercase interrupt names: "gpu", "mmu", "job" */
+&gpu {
+	interrupt-names = "gpu", "mmu", "job";
+
+	/*
+	 * Use CRU clock directly instead of SCMI clock.
+	 * panfrost calls devm_clk_get(dev, NULL) which gets the first clock.
+	 * The SCMI clock (scmi_clk CLK_GPU) goes through ATF firmware which
+	 * triggers SError when panfrost tries to set rate via devfreq.
+	 * CRU clock (cru CLK_GPU) is the direct hardware clock that works.
+	 */
+	clocks = <&cru CLK_GPU>;
+	clock-names = "core";
+};

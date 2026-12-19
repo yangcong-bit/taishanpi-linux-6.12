@@ -1,51 +1,56 @@
 # Third-Party Notices and Provenance
 
-This repository is a board-support overlay for the LCKFB TaishanPi 4M / TSPI-4M
-(RK3588), intended to be applied to the ATK DLRK3572 Linux 6.12 SDK. It is not
-an official LCKFB, ATK or Rockchip release.
+This repository contains board-support overlays for the LCKFB TaishanPi 1M
+(RK3566), 3M (RK3576) and 4M (RK3588), intended to be applied to the Rockchip
+Linux 6.12 BSP. The 4M support was originally developed against the ATK
+DLRK3572 Linux 6.12 SDK. This repository is not an official LCKFB, ATK or
+Rockchip release.
 
 ## Board files
 
-- The TSPI-4M device tree sources under
-  `kernel/arch/arm64/boot/dts/rockchip/` retain their original headers:
-  `SPDX-License-Identifier: (GPL-2.0+ OR MIT)` and copyright notices for
-  Rockchip Electronics Co., Ltd. and LCKFB.
-- The TSPI-4M board-level kernel defconfig, Buildroot configs and device
-  defconfigs are derived from the LCKFB TaishanPi-4M Linux 6.1 SDK and are
-  included with LCKFB's permission. Their original copyright notices are
-  preserved. LCKFB's build scripts and other non-board-configuration files are
-  not included; see "Excluded content" below.
-- The TSPI-4M U-Boot files under `u-boot/` are derived from the U-Boot 2025.04
-  RK3588 EVB support and the TSPI-4M Linux board hardware description (including
-  the RK806 PMIC/regulator tree). Their original SPDX and copyright notices are
-  preserved.
+- The TSPI-1M, TSPI-3M and TSPI-4M device tree sources under each board's
+  `kernel/arch/arm64/boot/dts/rockchip/` retain their original headers and
+  copyright notices. Where present they use
+  `SPDX-License-Identifier: (GPL-2.0+ OR MIT)` and credit Rockchip Electronics
+  Co., Ltd. and/or LCKFB.
+- Board-level kernel defconfigs, Buildroot configs, device defconfigs and
+  partition tables are derived from the corresponding LCKFB 6.1 SDK packages and
+  retain their original copyright notices. The TSPI-4M board-level
+  configuration files are included with LCKFB's permission; see below.
+- The TSPI-1M and TSPI-4M U-Boot files under `u-boot/` are derived from
+  U-Boot 2025.04 and the board hardware descriptions. Their original SPDX and
+  copyright notices are preserved. The 3M port uses the base SDK's generic
+  RK3576 U-Boot configuration and includes no board-specific U-Boot files.
 
 ## Base SDK
 
-The base SDK, ATK DLRK3572 Linux 6.12 SDK (`atk_dlrk3572_linux6.12_sdk_release_v1.0.0.tar.gz`),
-is not included. It is based on Rockchip Linux 6.12 BSP components with mixed
-GPL and proprietary terms. Kernel, U-Boot and Buildroot components retain their
-respective licenses; the SDK's `docs/LICENSE` is a Rockchip copyright statement,
-not an open-source license.
+The base SDK, ATK DLRK3572 Linux 6.12 SDK
+(`atk_dlrk3572_linux6.12_sdk_release_v1.0.0.tar.gz`), is not included. It is
+based on Rockchip Linux 6.12 BSP components with mixed GPL and proprietary
+terms. Kernel, U-Boot and Buildroot components retain their respective licenses;
+the SDK's `docs/LICENSE` is a Rockchip copyright statement, not an open-source
+license. The 1M and 3M board files were ported from LCKFB Linux 6.1 DTS/config
+packages onto the same 6.12 BSP.
 
 ## Added work in this repository
 
-The files under `extras/` (RTL8852CE WiFi and RTL8852CU Bluetooth support, the
-`rtw89` hardware-rfkill workaround, udev/NetworkManager configuration, and
-integration patches) are original additions made for this port and are
-licensed under GPL-2.0-or-later, except:
+Original additions made for these ports (board integration patches, helper
+scripts, device wiring and documentation) are licensed under GPL-2.0-or-later
+unless noted otherwise; see LICENSE. The `boards/tspi-4m/extras/` tree adds
+RTL8852CE WiFi and RTL8852CU Bluetooth support, the `rtw89` hardware-rfkill
+workaround, udev/NetworkManager configuration and integration patches, except:
 
-- `extras/kernel/rtw89-ignore-hw-rfkill.patch` modifies upstream rtw89 code
-  whose header is `GPL-2.0 OR BSD-3-Clause`; this patch is provided under the
-  same dual license.
-- `extras/firmware/rtw89/*.bin` and `extras/firmware/rtl_bt/*.bin` are Realtek
-  firmware files from the Linux firmware project and are **not** covered by the
-  repository's GPL license. They are redistributed under the Realtek license in
+- `boards/tspi-4m/extras/kernel/rtw89-ignore-hw-rfkill.patch` modifies upstream
+  rtw89 code whose header is `GPL-2.0 OR BSD-3-Clause`; the patch is provided
+  under the same dual license.
+- `boards/tspi-4m/extras/firmware/rtw89/*.bin` and
+  `boards/tspi-4m/extras/firmware/rtl_bt/*.bin` are Realtek firmware files from
+  the Linux firmware project and are not covered by the repository's GPL
+  license. They are redistributed under the Realtek license in
   `LICENSES/LICENCE.rtlwifi-firmware.txt`; see the READMEs in those directories
   for upstream paths, selected versions and checksums.
-
-Documentation (README and markdown files) is licensed under CC-BY-4.0 unless
-otherwise noted.
+- Documentation (README and other Markdown files) is licensed under CC-BY-4.0
+  unless otherwise noted.
 
 ## Excluded content
 
@@ -53,15 +58,25 @@ The following are intentionally not included in this repository:
 
 - LCKFB build scripts, including the `ubuntu/` scripts
   (`chroot-script.sh`, `mk-rootfs.sh`, etc.), `build.sh`, device build scripts,
-  and the Buildroot rootfs overlay at
-  `buildroot/board/rockchip/rk3588/tspi-4m/` (camera preview, Weston and EC20
-  4G scripts/configuration). Obtain these from the LCKFB TaishanPi-4M Linux 6.1
-  SDK.
+  the Buildroot rootfs overlay at
+  `boards/tspi-4m/buildroot/board/rockchip/rk3588/tspi-4m/` (camera preview,
+  Weston and EC20 4G scripts/configuration), and
+  `boards/tspi-4m/ubuntu/overlay/etc/update-motd.d/00-tspi`. No explicit
+  copyright, license or redistribution authorization statement was found for
+  these files in the vendor package; copyright remains with LCKFB or the
+  respective authors. They are not included; obtain them from the official
+  LCKFB TaishanPi 4M Linux 6.1 SDK and follow its terms. See
+  `boards/tspi-4m/docs/LCKFB_ROOTFS_OVERLAY.md`.
+- Vendor scripts, installers, documentation, prebuilt images and other
+  non-board files from the TSPI-1M, TSPI-3M and TSPI-4M 6.1 packages.
+- The public `boards/tspi-4m/buildroot/configs/tspi_4m_defconfig` no longer
+  references the excluded Buildroot rootfs overlay. The default Ubuntu target
+  does not use it.
 - The ATK DLRK3572 Linux 6.12 SDK, Rockchip SDK files, vendor tools, binaries,
-  firmware not listed above, documentation, test keys and prebuilt images.
+  firmware not listed above, test keys and prebuilt images.
 - The vendor U-Boot configuration and any board-specific files not listed in
   this repository.
 
-LCKFB was consulted and confirmed that publishing the board-level
+LCKFB was consulted and confirmed that publishing the TSPI-4M board-level
 configuration files is acceptable, provided that other files such as scripts are
 not redistributed. This notice records that boundary.

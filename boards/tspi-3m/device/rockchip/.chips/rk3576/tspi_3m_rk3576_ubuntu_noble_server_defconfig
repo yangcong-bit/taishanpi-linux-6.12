@@ -1,0 +1,24 @@
+# TSPI-3M (RK3576) Ubuntu 24.04 server on the Linux 6.12 multi-chip SDK
+# Ported from the board package tspi-3m-rk3576-6.1-dts.
+
+RK_ROOTFS_SYSTEM_UBUNTU=y
+RK_UBUNTU_TARGET="server"
+RK_UBUNTU_MIRROR="http://ports.ubuntu.com/ubuntu-ports"
+
+RK_UBOOT_SPL=y
+RK_UBOOT_CFG="rk3576"
+RK_USE_FIT_IMG=y
+
+RK_KERNEL_CFG="rockchip_linux_defconfig"
+RK_KERNEL_CFG_FRAGMENTS="rk3576_panfrost.config rk3576_server_console.config"
+RK_KERNEL_DTS_NAME="tspi-3m-rk3576-panfrost"
+
+RK_WIFIBT=y
+RK_WIFIBT_MODULES="ALL_AP"
+
+RK_ROOTFS_INSTALL_MODULES=y
+RK_ROOTFS_HOSTNAME_CUSTOM=y
+RK_ROOTFS_HOSTNAME="TSPI-3M-ubuntu24"
+
+RK_RECOVERY=n
+RK_PARAMETER="parameter-tspi-3m.txt"

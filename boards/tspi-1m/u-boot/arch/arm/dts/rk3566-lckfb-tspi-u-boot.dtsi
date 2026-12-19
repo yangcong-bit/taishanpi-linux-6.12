@@ -1,0 +1,186 @@
+// SPDX-License-Identifier: (GPL-2.0+ OR MIT)
+/*
+ * RK3566 TaishanPi 1M U-Boot board overlay.
+ *
+ * Boot-critical TSPI 1M hardware: RK809-5 + TCS4525, eMMC, microSD,
+ * UART2 console and the main PMIC rails.
+ */
+
+#include "rk356x-u-boot.dtsi"
+
+/ {
+	chosen {
+		u-boot,spl-boot-order = "same-as-spl", &sdhci, &sdmmc0;
+	};
+
+	bootstd {
+		compatible = "u-boot,boot-std";
+		bootph-all;
+		filename-prefixes = "/", "/boot/";
+		bootdev-order = "mmc0 mmc1";
+
+		extlinux {
+			bootph-all;
+			compatible = "u-boot,extlinux";
+		};
+	};
+};
+
+&rgb_led_r {
+	default-state = "off";
+};
+
+&rgb_led_b {
+	default-state = "off";
+};
+
+&sdhci {
+	bootph-all;
+};
+
+&sdmmc0 {
+	bootph-all;
+};
+
+&i2c0 {
+	bootph-all;
+};
+
+&rk809 {
+	bootph-all;
+};
+
+&vdd_cpu {
+	bootph-all;
+};
+
+&vcc5v0_sys {
+	bootph-all;
+};
+
+&vcc3v3_sys {
+	bootph-all;
+};
+
+&vcc5v0_host {
+	bootph-all;
+};
+
+&vcc_1v8 {
+	bootph-all;
+};
+
+&vcc_3v3 {
+	bootph-all;
+};
+
+&vccio_sd {
+	bootph-all;
+};
+
+&vcc3v3_sd {
+	bootph-all;
+};
+
+/* U-Boot proper must keep the full PMIC-regulator set for eMMC/SD. */
+&vdd_logic {
+	bootph-all;
+};
+
+&vdd_gpu {
+	bootph-all;
+};
+
+&vcc_ddr {
+	bootph-all;
+};
+
+&vdd_npu {
+	bootph-all;
+};
+
+&vdda0v9_image {
+	bootph-all;
+};
+
+&vdda_0v9 {
+	bootph-all;
+};
+
+&vdda0v9_pmu {
+	bootph-all;
+};
+
+&vccio_acodec {
+	bootph-all;
+};
+
+&vcc3v3_pmu {
+	bootph-all;
+};
+
+&vcca_1v8 {
+	bootph-all;
+};
+
+&vcca1v8_pmu {
+	bootph-all;
+};
+
+&vcca1v8_image {
+	bootph-all;
+};
+
+&gpio0 {
+	bootph-all;
+};
+
+&gpio1 {
+	bootph-all;
+};
+
+&gpio2 {
+	bootph-all;
+};
+
+&gpio3 {
+	bootph-all;
+};
+
+&gpio4 {
+	bootph-all;
+};
+
+/* RK3568 pinctrl pcfg nodes; the generic rk356x dtsi only marks some. */
+&pcfg_pull_none {
+	bootph-all;
+};
+
+&pcfg_pull_none_drv_level_1 {
+	bootph-all;
+};
+
+&pcfg_pull_none_drv_level_2 {
+	bootph-all;
+};
+
+&pcfg_pull_none_drv_level_3 {
+	bootph-all;
+};
+
+&pcfg_pull_none_smt {
+	bootph-all;
+};
+
+&pcfg_pull_up {
+	bootph-all;
+};
+
+&pcfg_pull_up_drv_level_1 {
+	bootph-all;
+};
+
+&pcfg_pull_up_drv_level_2 {
+	bootph-all;
+};
+

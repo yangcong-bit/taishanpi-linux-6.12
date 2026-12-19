@@ -1,0 +1,304 @@
+// SPDX-License-Identifier: (GPL-2.0+ OR MIT)
+/*
+ * Copyright (c) 2025 LCKFB <lckfb@sz-jlc.com>
+ * TaishanPi-3M RK3576 40Pin Header Configuration
+ *
+ * DEFAULT ACTIVE FUNCTIONS:
+ * =========================
+ * Pin 3/5  (GPIO3_A1/A0): I2C7_M1
+ * Pin 8/10 (GPIO2_D0/D1): UART4_M0
+ * Pin 12   (GPIO0_B5):    PWM1_CH1_M0
+ * Pin 19/21/23/24/26 (GPIO2_C2/C3/C5/C4/C1): SPI1_M1 (MOSI/MISO/CLK/CSN0/CSN1)
+ * Pin 27/28 (GPIO2_B7/B6): I2C8_M2
+ * Pin 32   (GPIO2_C7):    PWM0_CH1_M2
+ * Pin 33   (GPIO4_A7):    PWM2_CH6_M0
+ * Pin 35   (GPIO0_D2):    PWM1_CH5_M0
+ *
+ * GPIO-ONLY PINS (no mux function active):
+ * =========================================
+ * Pin 7  (GPIO4_A6), Pin 11 (GPIO4_A4), Pin 13 (GPIO2_C6),
+ * Pin 15 (GPIO0_C7), Pin 16 (GPIO0_C6), Pin 18 (GPIO3_A3),
+ * Pin 22 (GPIO2_D6), Pin 29 (GPIO2_C0), Pin 31 (GPIO2_B0),
+ * Pin 36 (GPIO2_D7), Pin 37 (GPIO2_A6), Pin 38 (GPIO3_A2),
+ * Pin 40 (GPIO2_A7)
+ *
+ * PIN CONFLICT GUIDE:
+ * ===================
+ * Pin 3/5 (GPIO3_A1/A0):
+ *   - I2C7_M1 (enabled) vs UART3_M0 vs SPI3_MOSI/CLK_M0
+ *   - To use UART3: disable i2c7, enable uart3
+ *   - To use SPI3: disable i2c7, enable spi3 (also needs pin 18/38)
+ *
+ * Pin 8/10 (GPIO2_D0/D1):
+ *   - UART4_M0 (enabled) vs PWM2_CH0/CH1_M2
+ *   - To use PWM2_CH0/CH1: disable uart4, enable pwm2_8ch_0/1
+ *
+ * Pin 12 (GPIO0_B5) vs Pin 26 (GPIO2_C1):
+ *   - Same hardware channel: pwm1_6ch_1
+ *   - Pin 12 uses PWM1_CH1_M0 (enabled), Pin 26 can use PWM1_CH1_M2
+ *   - To use PWM1_CH1 on Pin 26 instead: change pinctrl-0 to <&pwm1m2_ch1>
+ *     and disable spi1 (Pin 26 is SPI1_CSN1)
+ *
+ * Pin 13 (GPIO2_C6):
+ *   - Can use PWM1_CH5_M2, but shares hardware channel with Pin 35 (pwm1_6ch_5)
+ *   - To use PWM1_CH5 on Pin 13: change pwm1_6ch_5 pinctrl-0 to <&pwm1m2_ch5>
+ *
+ * Pin 19/21/23/24/26 (GPIO2_C2/C3/C5/C4/C1):
+ *   - SPI1_M1 (enabled)
+ *   - Pin 19: also PWM1_CH2_M2
+ *   - Pin 21: also PWM0_CH0_M2
+ *   - Pin 23: also PWM1_CH4_M2, UART11_RX_M1
+ *   - Pin 24: also PWM1_CH3_M2, UART11_TX_M1
+ *   - Pin 26: also PWM1_CH1_M2, UART9_TX_M0
+ *   - To use UART11: disable spi1, enable uart11
+ *
+ * Pin 22 (GPIO2_D6):
+ *   - Can use PWM2_CH6_M2, but shares hardware channel with Pin 33 (pwm2_8ch_6)
+ *   - To use PWM2_CH6 on Pin 22: change pwm2_8ch_6 pinctrl-0 to <&pwm2m2_ch6>
+ *
+ * Pin 27/28 (GPIO2_B7/B6):
+ *   - I2C8_M2 (enabled) vs UART7_M0
+ *   - To use UART7: disable i2c8, enable uart7
+ *
+ * Pin 29 (GPIO2_C0):
+ *   - GPIO (default), can use UART9_RX_M0 or PWM1_CH0_M2
+ *
+ * Pin 33 (GPIO4_A7) vs Pin 22 (GPIO2_D6):
+ *   - Same hardware channel: pwm2_8ch_6
+ *   - Pin 33 uses PWM2_CH6_M0 (enabled), Pin 22 can use PWM2_CH6_M2
+ *
+ * Pin 35 (GPIO0_D2) vs Pin 13 (GPIO2_C6):
+ *   - Same hardware channel: pwm1_6ch_5
+ *   - Pin 35 uses PWM1_CH5_M0 (enabled), Pin 13 can use PWM1_CH5_M2
+ *
+ * Pin 37/40 (GPIO2_A6/A7):
+ *   - GPIO (default) vs UART8_M1
+ *   - To use UART8: enable uart8
+ *
+ * Pin 18/38 (GPIO3_A3/A2):
+ *   - GPIO (default) vs CAN1_RX/TX_M3 vs SPI3_CSN0/MISO_M0
+ *   - To use CAN1: enable can1
+ *   - To use SPI3: disable i2c7 (pin 3/5), enable spi3
+ */
+
+/* ========== I2C ========== */
+
+&i2c7 {
+	/* Pin 3/5: I2C7_M1 (enabled)
+	 * Conflicts: UART3_M0, SPI3_MOSI/CLK_M0
+	 */
+	status = "okay";
+	pinctrl-names = "default";
+	pinctrl-0 = <&i2c7m1_xfer>;
+	clock-frequency = <400000>;
+};
+
+&i2c8 {
+	/* Pin 27/28: I2C8_M2 (enabled)
+	 * Conflicts: UART7_M0
+	 */
+	status = "okay";
+	pinctrl-names = "default";
+	pinctrl-0 = <&i2c8m2_xfer>;
+	clock-frequency = <400000>;
+};
+
+/* ========== UART ========== */
+
+&uart4 {
+	/* Pin 8/10: UART4_M0 (enabled)
+	 * Conflicts: PWM2_CH0/CH1_M2
+	 */
+	status = "okay";
+	pinctrl-names = "default";
+	pinctrl-0 = <&uart4m0_xfer>;
+};
+
+&uart3 {
+	/* Pin 3/5: disabled, conflicts with I2C7_M1 */
+	status = "disabled";
+	pinctrl-names = "default";
+	pinctrl-0 = <&uart3m0_xfer>;
+};
+
+&uart7 {
+	/* Pin 27/28: disabled, conflicts with I2C8_M2 */
+	status = "disabled";
+	pinctrl-names = "default";
+	pinctrl-0 = <&uart7m0_xfer>;
+};
+
+&uart8 {
+	/* Pin 37/40: disabled, pins default to GPIO */
+	status = "disabled";
+	pinctrl-names = "default";
+	pinctrl-0 = <&uart8m1_xfer>;
+};
+
+&uart9 {
+	/* Pin 26(TX)/29(RX): disabled
+	 * Pin 26 used by SPI1_CSN1_M1, Pin 29 default GPIO
+	 */
+	status = "disabled";
+	pinctrl-names = "default";
+	pinctrl-0 = <&uart9m0_xfer>;
+};
+
+&uart11 {
+	/* Pin 23/24: disabled, conflicts with SPI1_CLK/CSN0_M1 */
+	status = "disabled";
+	pinctrl-names = "default";
+	pinctrl-0 = <&uart11m1_xfer>;
+};
+
+/* ========== SPI ========== */
+
+&spi1 {
+	/* Pin 19/21/23/24/26: SPI1_M1 with CSN0 + CSN1 (enabled)
+	 * MOSI=Pin19(GPIO2_C2), MISO=Pin21(GPIO2_C3),
+	 * CLK=Pin23(GPIO2_C5), CSN0=Pin24(GPIO2_C4), CSN1=Pin26(GPIO2_C1)
+	 * Conflicts: PWM1_CH2/PWM0_CH0/PWM1_CH4/PWM1_CH3/PWM1_CH1_M2, UART11_M1
+	 */
+	status = "okay";
+	pinctrl-names = "default";
+	pinctrl-0 = <&spi1m1_csn0 &spi1m1_csn1 &spi1m1_pins>;
+	max-freq = <50000000>;
+
+	spidev@0 {
+		compatible = "rockchip,spidev";
+		reg = <0>;
+		spi-max-frequency = <10000000>;
+	};
+
+	spidev@1 {
+		compatible = "rockchip,spidev";
+		reg = <1>;
+		spi-max-frequency = <10000000>;
+	};
+};
+
+&spi3 {
+	/* Pin 3/5(CLK/MOSI)/18(CSN0)/38(MISO): disabled
+	 * Conflicts: I2C7_M1 (pin 3/5), CAN1_M3 (pin 18/38)
+	 */
+	status = "disabled";
+	pinctrl-names = "default";
+	pinctrl-0 = <&spi3m0_csn0 &spi3m0_pins>;
+	max-freq = <50000000>;
+
+	spidev@0 {
+		compatible = "rockchip,spidev";
+		reg = <0>;
+		spi-max-frequency = <10000000>;
+	};
+};
+
+/* ========== CAN ========== */
+
+&can0 {
+	/* Pin 7/11: disabled, pins default to GPIO */
+	status = "disabled";
+	pinctrl-names = "default";
+	pinctrl-0 = <&can0m2_pins>;
+};
+
+&can1 {
+	/* Pin 18/38: disabled, pins default to GPIO */
+	status = "disabled";
+	pinctrl-names = "default";
+	pinctrl-0 = <&can1m3_pins>;
+};
+
+/* ========== PWM (enabled) ========== */
+
+&pwm1_6ch_1 {
+	/* Pin 12 (GPIO0_B5): PWM1_CH1_M0, no conflicts
+	 * Alternative: Pin 26 (GPIO2_C1) via pwm1m2_ch1 (needs SPI1 disabled)
+	 */
+	status = "okay";
+	pinctrl-names = "active";
+	pinctrl-0 = <&pwm1m0_ch1>;
+};
+
+&pwm0_2ch_1 {
+	/* Pin 32 (GPIO2_C7): PWM0_CH1_M2, no conflicts */
+	status = "okay";
+	pinctrl-names = "active";
+	pinctrl-0 = <&pwm0m2_ch1>;
+};
+
+&pwm2_8ch_6 {
+	/* Pin 33 (GPIO4_A7): PWM2_CH6_M0, no conflicts
+	 * Alternative: Pin 22 (GPIO2_D6) via pwm2m2_ch6
+	 */
+	status = "okay";
+	pinctrl-names = "active";
+	pinctrl-0 = <&pwm2m0_ch6>;
+};
+
+&pwm1_6ch_5 {
+	/* Pin 35 (GPIO0_D2): PWM1_CH5_M0, no conflicts
+	 * Alternative: Pin 13 (GPIO2_C6) via pwm1m2_ch5
+	 */
+	status = "okay";
+	pinctrl-names = "active";
+	pinctrl-0 = <&pwm1m0_ch5>;
+};
+
+/* ========== PWM (disabled, for easy enabling) ========== */
+
+&pwm2_8ch_0 {
+	/* Pin 8 (GPIO2_D0): PWM2_CH0_M2, conflicts with UART4_TX */
+	status = "disabled";
+	pinctrl-names = "active";
+	pinctrl-0 = <&pwm2m2_ch0>;
+};
+
+&pwm2_8ch_1 {
+	/* Pin 10 (GPIO2_D1): PWM2_CH1_M2, conflicts with UART4_RX */
+	status = "disabled";
+	pinctrl-names = "active";
+	pinctrl-0 = <&pwm2m2_ch1>;
+};
+
+&pwm1_6ch_2 {
+	/* Pin 19 (GPIO2_C2): PWM1_CH2_M2, conflicts with SPI1_MOSI */
+	status = "disabled";
+	pinctrl-names = "active";
+	pinctrl-0 = <&pwm1m2_ch2>;
+};
+
+&pwm0_2ch_0 {
+	/* Pin 21 (GPIO2_C3): PWM0_CH0_M2, conflicts with SPI1_MISO */
+	status = "disabled";
+	pinctrl-names = "active";
+	pinctrl-0 = <&pwm0m2_ch0>;
+};
+
+&pwm1_6ch_4 {
+	/* Pin 23 (GPIO2_C5): PWM1_CH4_M2, conflicts with SPI1_CLK */
+	status = "disabled";
+	pinctrl-names = "active";
+	pinctrl-0 = <&pwm1m2_ch4>;
+};
+
+&pwm1_6ch_3 {
+	/* Pin 24 (GPIO2_C4): PWM1_CH3_M2, conflicts with SPI1_CSN0 */
+	status = "disabled";
+	pinctrl-names = "active";
+	pinctrl-0 = <&pwm1m2_ch3>;
+};
+
+&pwm1_6ch_0 {
+	/* Pin 29 (GPIO2_C0): PWM1_CH0_M2, no active conflicts */
+	status = "disabled";
+	pinctrl-names = "active";
+	pinctrl-0 = <&pwm1m2_ch0>;
+};
+
+&pwm2_8ch_7 {
+	/* Pin 36 (GPIO2_D7): PWM2_CH7_M2, no active conflicts */
+	status = "disabled";
+	pinctrl-names = "active";
+	pinctrl-0 = <&pwm2m2_ch7>;
+};

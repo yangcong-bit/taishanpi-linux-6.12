@@ -1,11 +1,12 @@
 # RTL8852C Firmware
 
 These files are Realtek RTL8852C WiFi firmware used by the `rtw89_8852ce`
-driver. `rtw8852c_fw-1.bin` and `rtw8852c_fw.bin` are unchanged upstream
-binaries. `rtw8852c_fw-2.bin` is taken from the linux-firmware **20261019**
-snapshot, not the newest main branch, because the newer fw-2 triggered the
-`Polling FW err status fail` / `SER catches error: 0xffffff92` log on this
-board at boot.
+driver. `rtw8852c_fw-1.bin`, `rtw8852c_fw.bin` and `rtw8852c_fw-2.bin` are
+unchanged upstream binaries; the fw-2 file is from the linux-firmware
+**20261019** snapshot. The current kernel's `rtw89_8852c` driver has
+`RTW8852C_FW_FORMAT_MAX=1`, so it loads fw-1 and never loads fw-2. A boot-time
+`Polling FW err status fail` / `SER catches error: 0xffffff92` still occurs on
+this board with the current fw-1 and driver; it is not resolved.
 
 | File | SHA-256 |
 |---|---|

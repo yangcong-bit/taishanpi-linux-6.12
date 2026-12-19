@@ -1,0 +1,14 @@
+/********************************************************************
+ * SPDX-License-Identifier: (GPL-2.0+ OR MIT)
+ *
+ * TaishanPi 3M RK3576 with panfrost open-source GPU driver.
+ *
+ * This DTS wraps the base board DTS and applies panfrost-compatible
+ * GPU overrides (OPP table, interrupt names, CRU clock).
+ *
+ * Used by Ubuntu builds when RK_GPU_PANFROST=y.
+ * Debian/Buildroot builds use tspi-3m-rk3576.dts with Mali blob.
+ ********************************************************************/
+
+#include "tspi-3m-rk3576.dts"
+#include "tspi-3m-rk3576-panfrost-gpu.dtsi"
