@@ -6,7 +6,7 @@
  	sudo rsync -a --keep-dirlinks --checksum --no-owner --no-group overlay-${DESKTOP_TARGET}/ $TARGET_ROOTFS_DIR/
 +fi
 +
-+# Board-specific overlay for RK3566 NAS (RK_BUILDROOT_BASE_CFG=rk3566_nas)
++# Board-specific overlay and post-build hook (RK_BUILDROOT_BASE_CFG)
 +BOARD_OVERLAY="${RK_BUILDROOT_BASE_CFG:-}"
 +if [ -z "$BOARD_OVERLAY" ] && [ -f ../output/.config ]; then
 +    BOARD_OVERLAY=$(grep '^RK_BUILDROOT_BASE_CFG=' ../output/.config | cut -d= -f2 | tr -d '"' | head -n1)

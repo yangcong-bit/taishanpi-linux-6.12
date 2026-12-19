@@ -6,8 +6,6 @@
 Rockchip Linux 6.12 BSP 上的板级配置和设备树支持。本仓库不是 LCKFB、ATK
 或 Rockchip 的官方发布，也不包含完整 SDK。
 
-> 本仓库只收录泰山派 1M、3M、4M 三块板卡；RK3566 NAS 是另行维护的板卡，不在本仓库中。
-
 ## SDK 来源
 
 本仓库各板级移植使用的基座 SDK 为 **ATK DLRK3572 Linux 6.12 SDK**
