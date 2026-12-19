@@ -4,6 +4,10 @@ This directory is the official 1M board-support port for LCKFB TaishanPi 1M V10
 (RK3566), based on the original Linux 6.1.141 board DTS package and ported to
 the ATK DLRK3572 Linux 6.12 SDK (Rockchip Linux 6.12.81 BSP).
 
+The SDK package is distributed by ATK (Alientek) through the RK3572
+development-board product page:
+<https://www.openedv.com/docs/boards/arm-linux/RK3572.html>.
+
 ## Board identity
 
 - Board: LCKFB TaishanPi 1M V10 (RK3566)

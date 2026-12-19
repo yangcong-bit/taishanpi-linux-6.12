@@ -4,6 +4,9 @@
 Ubuntu 24.04 Noble server。板级输入来自 LCKFB 泰山派 3M Linux 6.1 DTS/defconfig
 包，基础 SDK 为 ATK DLRK3572 Linux 6.12 SDK（Rockchip Linux 6.12.81 BSP）。
 
+SDK 的来源及获取地址为 ATK（正点原子）RK3572 开发板产品资料页：
+<https://www.openedv.com/docs/boards/arm-linux/RK3572.html>。
+
 ## 板卡与目标
 
 - 板卡：LCKFB 泰山派 3M（RK3576）

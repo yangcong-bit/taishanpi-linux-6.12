@@ -15,6 +15,10 @@ The "RK3572" in the package name is ATK's SDK naming; the ports target the
 RK3566, RK3576 and RK3588 SoCs using the BSP support in that SDK plus each
 board's configuration.
 
+The SDK package is distributed by ATK (Alientek) through the RK3572
+development-board product page:
+<https://www.openedv.com/docs/boards/arm-linux/RK3572.html>.
+
 ## Boards
 
 | Board | SoC | Board support | Kernel DTS | U-Boot board target | Rootfs |

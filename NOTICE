@@ -32,6 +32,10 @@ the SDK's `docs/LICENSE` is a Rockchip copyright statement, not an open-source
 license. The 1M and 3M board files were ported from LCKFB Linux 6.1 DTS/config
 packages onto the same 6.12 BSP.
 
+The SDK package is distributed by ATK (Alientek) through the RK3572
+development-board product page:
+<https://www.openedv.com/docs/boards/arm-linux/RK3572.html>.
+
 ## Added work in this repository
 
 Original additions made for these ports (board integration patches, helper

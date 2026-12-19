@@ -32,6 +32,7 @@ ATK DLRK3572 Linux 6.12 SDK 的正式 1M 板级支持，并保留为 1M/3M/4M �
 ## 目标端
 
 - 目标 SDK：ATK DLRK3572 Linux 6.12 SDK（Rockchip Linux 6.12.81 BSP）
+- SDK 获取/产品资料页：<https://www.openedv.com/docs/boards/arm-linux/RK3572.html>
 - 目标内核：Linux 6.12.81
 - 目标 SDK 快照：固定版本的本地 SDK 基线；本仓库不包含 SDK 文件
 - 目标 SoC：RK3566

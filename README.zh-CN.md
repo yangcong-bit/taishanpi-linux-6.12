@@ -16,6 +16,9 @@ SDK 名称中的 “RK3572” 是 ATK 的包命名；本仓库目标 SoC 为 RK3
 RK3588，各板使用该 SDK 内 Rockchip Linux 6.12 BSP 的对应 SoC 支持，并叠加
 各自板级配置。
 
+SDK 的来源及获取地址为 ATK（正点原子）RK3572 开发板产品资料页：
+<https://www.openedv.com/docs/boards/arm-linux/RK3572.html>。
+
 ## 支持的板卡
 
 | 板卡 | SoC | 板级支持 | 内核 DTS | U-Boot 板级目标 | Rootfs |

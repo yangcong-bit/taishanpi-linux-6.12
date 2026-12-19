@@ -26,6 +26,8 @@ Linux 6.12 board-support port for **TaishanPi 4M / TSPI-4M (RK3588)**, based on 
 
 本项目的**基础 SDK** 来自 **ATK（正点原子）的 RK3572 Linux 6.12 SDK 归档包**，而不是一份官方泰山派 6.12 SDK：
 
+**SDK 获取/产品资料页：** [正点原子 RK3572 开发板](https://www.openedv.com/docs/boards/arm-linux/RK3572.html)（页面内提供 SDK 包下载入口）。
+
 | 项目 | 来源 / 版本 |
 |---|---|
 | 基础 SDK 归档 | `atk_dlrk3572_linux6.12_sdk_release_v1.0.0.tar.gz`（ATK DLRK3572 Linux 6.12 SDK） |
